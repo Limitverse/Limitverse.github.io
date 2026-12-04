@@ -92,6 +92,19 @@ create policy "admin reads messages" on public.messages for select to authentica
 create policy "admin updates messages" on public.messages for update to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy "admin deletes messages" on public.messages for delete to authenticated using (public.is_admin());
 
+-- Explicit API permissions (needed when "Grant API access to new tables automatically" is off).
+-- These only open the door; the row level security policies above decide what each role may actually do.
+grant usage on schema public to anon, authenticated;
+grant select on public.profile, public.qualities, public.education, public.projects, public.skills,
+  public.certificates, public.hobbies, public.gallery to anon, authenticated;
+grant insert, update, delete on public.profile, public.qualities, public.education, public.projects, public.skills,
+  public.certificates, public.hobbies, public.gallery to authenticated;
+grant insert on public.messages to anon, authenticated;
+grant select, update, delete on public.messages to authenticated;
+grant select on public.admins to authenticated;
+grant usage on all sequences in schema public to anon, authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- Storage bucket for images, résumé and song clip (public read, admin write)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('media', 'media', true, 15728640,
