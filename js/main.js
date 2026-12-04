@@ -31,8 +31,6 @@
   const here = file.endsWith(".html") ? file : (file ? file + ".html" : "index.html"); // Vercel clean URLs
   const current = PAGES.findIndex(p => p.href === here);
 
-  /* ---------- Theme + motion (theme.js already applied them before paint) ---------- */
-  if (!("still" in root.dataset)) root.dataset.motion = store.get("motion") || root.dataset.motion;
 
   /* ---------- Header ---------- */
   const header = document.createElement("header");
@@ -45,7 +43,6 @@
         ${PAGES.map((p, i) => `<li><a href="${p.href}" ${i === current ? 'aria-current="page"' : ""}>${icon(p.icon)}${p.label}</a></li>`).join("")}
       </ul>
       <div class="nav-tools">
-        <button class="icon-btn" id="motion-btn" type="button"></button>
         <button class="icon-btn" id="theme-btn" type="button"></button>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"></button>
       </div>
@@ -125,21 +122,6 @@
     toast(root.dataset.theme === "light" ? "Dawn mode" : "Twilight mode");
   };
 
-  /* ---------- Motion toggle ---------- */
-  const motionBtn = document.getElementById("motion-btn");
-  const paintMotion = () => {
-    const on = root.dataset.motion !== "off";
-    motionBtn.innerHTML = icon(on ? "sparkles" : "pause"); paintIcons(motionBtn);
-    motionBtn.setAttribute("aria-label", on ? "Pause animations" : "Play animations");
-    motionBtn.setAttribute("aria-pressed", String(!on));
-    motionBtn.title = motionBtn.getAttribute("aria-label");
-  };
-  motionBtn.onclick = () => {
-    root.dataset.motion = root.dataset.motion === "off" ? "on" : "off";
-    store.set("motion", root.dataset.motion); paintMotion();
-    toast(root.dataset.motion === "off" ? "Animations paused" : "Animations on");
-  };
-
   /* ---------- Mobile menu ---------- */
   const menuBtn = document.getElementById("menu-btn");
   const links = document.getElementById("nav-links");
@@ -152,7 +134,7 @@
   menuBtn.onclick = () => setMenu(!links.classList.contains("open"));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-  paintIcons(); paintTheme(); paintMotion(); setMenu(false);
+  paintIcons(); paintTheme(); setMenu(false);
 
   /* ---------- Smooth page transitions ---------- */
   document.addEventListener("click", e => {
