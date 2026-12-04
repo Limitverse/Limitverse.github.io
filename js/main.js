@@ -1,5 +1,5 @@
 /* =========================================================
-   Shared behaviour for every page
+   Shared layout + behaviour for every public page
    ========================================================= */
 (() => {
   const root = document.documentElement;
@@ -8,82 +8,95 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
 
+  /* ---------- Icons (Lucide, loaded from CDN) ---------- */
+  const icon = (name, cls = "") => `<i data-lucide="${name}" class="${cls}" aria-hidden="true"></i>`;
+  const paintIcons = (el = document) => { if (window.lucide) lucide.createIcons({ root: el, attrs: { "stroke-width": 1.75 } }); };
+  const BRAND = {
+    github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+  };
+  window.UI = { icon, paintIcons, BRAND, store };
+
   /* ---------- Site map (single source of truth for navigation) ---------- */
   const PAGES = [
-    { href: "index.html",     label: "Home",      icon: "✦" },
-    { href: "about.html",     label: "About",     icon: "❀" },
-    { href: "education.html", label: "Journey",   icon: "☾" },
-    { href: "projects.html",  label: "Works",     icon: "✧" },
-    { href: "skills.html",    label: "Skills",    icon: "❖" },
-    { href: "beyond.html",    label: "Beyond",    icon: "♫" },
-    { href: "contact.html",   label: "Contact",   icon: "✉" },
+    { href: "index.html",     label: "Home",    icon: "house",          chapter: "Prologue" },
+    { href: "about.html",     label: "About",   icon: "flower-2",       chapter: "Chapter I" },
+    { href: "education.html", label: "Journey", icon: "graduation-cap", chapter: "Chapter II" },
+    { href: "projects.html",  label: "Works",   icon: "folder-open",    chapter: "Chapter III" },
+    { href: "skills.html",    label: "Skills",  icon: "wand-sparkles",  chapter: "Chapter IV" },
+    { href: "beyond.html",    label: "Beyond",  icon: "music",          chapter: "Chapter V" },
+    { href: "contact.html",   label: "Contact", icon: "mail",           chapter: "Epilogue" },
   ];
-  const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const here = file.endsWith(".html") ? file : (file ? file + ".html" : "index.html"); // Vercel clean URLs
   const current = PAGES.findIndex(p => p.href === here);
 
-  const ICON = {
-    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-    sparkOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
-    sparkOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M3 3l18 18"/></svg>',
-    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
-  };
-  window.ICON = ICON;
+  /* ---------- Theme + motion (theme.js already applied them before paint) ---------- */
+  if (!("still" in root.dataset)) root.dataset.motion = store.get("motion") || root.dataset.motion;
 
-  /* ---------- Theme + motion preferences (restored before paint) ---------- */
-  const savedTheme = store.get("theme");
-  if (savedTheme) root.dataset.theme = savedTheme;
-  else if (matchMedia("(prefers-color-scheme: light)").matches) root.dataset.theme = "light";
-  const reduceOS = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!("still" in root.dataset)) root.dataset.motion = store.get("motion") || (reduceOS ? "off" : "on");
-
-  /* ---------- Inject header ---------- */
+  /* ---------- Header ---------- */
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="container nav" aria-label="Main">
-      <a class="brand" href="index.html" aria-label="Hamnii — home"><span class="brand-mark">✦</span>Hamnii</a>
+      <a class="brand" href="index.html" aria-label="Home"><span class="brand-mark">${icon("sparkle")}</span><span data-bind="name">Hamnii</span></a>
       <ul class="nav-links" id="nav-links">
-        ${PAGES.map((p, i) => `<li><a href="${p.href}" ${i === current ? 'aria-current="page"' : ""}><span aria-hidden="true">${p.icon}</span>${p.label}</a></li>`).join("")}
+        ${PAGES.map((p, i) => `<li><a href="${p.href}" ${i === current ? 'aria-current="page"' : ""}>${icon(p.icon)}${p.label}</a></li>`).join("")}
       </ul>
       <div class="nav-tools">
         <button class="icon-btn" id="motion-btn" type="button"></button>
         <button class="icon-btn" id="theme-btn" type="button"></button>
-        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">${ICON.menu}</button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"></button>
       </div>
     </nav>`;
   document.body.prepend(header);
 
-  /* background layers */
   const aurora = document.createElement("div"); aurora.className = "aurora"; aurora.setAttribute("aria-hidden", "true");
   const canvas = document.createElement("canvas"); canvas.id = "sparkles"; canvas.setAttribute("aria-hidden", "true");
   document.body.prepend(aurora, canvas);
 
-  /* ---------- Prev / next chapter pager ---------- */
-  const pagerSlot = document.querySelector("[data-pager]");
-  if (pagerSlot && current > -1) {
-    const prev = PAGES[current - 1], next = PAGES[current + 1];
-    pagerSlot.className = "pager";
-    pagerSlot.innerHTML =
-      (prev ? `<a class="card hoverable" href="${prev.href}"><small>← Previous chapter</small><strong>${prev.label}</strong></a>` : "<span></span>") +
-      (next ? `<a class="card hoverable next" href="${next.href}"><small>Next chapter →</small><strong>${next.label}</strong></a>` : "");
+  /* ---------- Chapter trail (replaces prev/next cards) ---------- */
+  const trailSlot = document.querySelector("[data-pager]");
+  if (trailSlot && current > -1) {
+    const next = PAGES[current + 1];
+    const pct = (current / (PAGES.length - 1)) * 100;
+    trailSlot.className = "trail";
+    trailSlot.innerHTML = `
+      <p class="trail-title">Your place in the story</p>
+      <div class="trail-track">
+      <span class="trail-line" aria-hidden="true"><span class="trail-fill" data-fill="${pct}"></span></span>
+      <ol class="trail-steps">
+        ${PAGES.map((p, i) => `
+          <li class="${i < current ? "done" : i === current ? "current" : ""}">
+            <a href="${p.href}" ${i === current ? 'aria-current="step"' : ""} title="${p.chapter}: ${p.label}">
+              <span class="node">${icon(p.icon)}</span><span class="lbl">${p.label}</span>
+            </a>
+          </li>`).join("")}
+      </ol>
+      </div>
+      ${next ? `<a class="trail-next" href="${next.href}"><span>Turn the page</span><strong>${next.chapter} · ${next.label}</strong>${icon("arrow-right")}</a>`
+             : `<a class="trail-next" href="index.html"><span>The end, for now</span><strong>Back to the beginning</strong>${icon("rotate-ccw")}</a>`}`;
+    requestAnimationFrame(() => { const f = trailSlot.querySelector(".trail-fill"); f.style.width = f.dataset.fill + "%"; });
   }
 
-  /* ---------- Footer ---------- */
+  /* ---------- Footer (minimal: no menu) ---------- */
   const footer = document.createElement("footer");
   footer.className = "site-footer";
   footer.innerHTML = `
     <div class="container footer-inner">
-      <div>✦ Hamnii · Digital Portfolio © ${new Date().getFullYear()}</div>
-      <nav class="footer-links" aria-label="Footer">${PAGES.map(p => `<a href="${p.href}">${p.label}</a>`).join("")}</nav>
+      <p>© ${new Date().getFullYear()} <span data-bind="name">Hamnii</span>. Hand-built with HTML, CSS &amp; JavaScript.</p>
+      <div class="socials">
+        <a class="icon-btn" data-href="github" href="https://github.com/Limitverse" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${BRAND.github}</a>
+        <a class="icon-btn" data-href="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${BRAND.linkedin}</a>
+        <a class="icon-btn" data-href="email" href="contact.html" aria-label="Email">${icon("mail")}</a>
+        <a class="icon-btn subtle" href="admin.html" aria-label="Admin sign in" title="Admin">${icon("lock")}</a>
+      </div>
     </div>`;
   document.body.append(footer);
 
   const topBtn = document.createElement("button");
-  topBtn.className = "icon-btn to-top"; topBtn.type = "button"; topBtn.setAttribute("aria-label", "Back to top"); topBtn.innerHTML = ICON.up;
+  topBtn.className = "icon-btn to-top"; topBtn.type = "button"; topBtn.setAttribute("aria-label", "Back to top"); topBtn.innerHTML = icon("arrow-up");
   topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
   document.body.append(topBtn);
   addEventListener("scroll", () => topBtn.classList.toggle("show", scrollY > 500), { passive: true });
@@ -102,32 +115,30 @@
   const themeBtn = document.getElementById("theme-btn");
   const paintTheme = () => {
     const light = root.dataset.theme === "light";
-    themeBtn.innerHTML = light ? ICON.moon : ICON.sun;
+    themeBtn.innerHTML = icon(light ? "moon" : "sun"); paintIcons(themeBtn);
     themeBtn.setAttribute("aria-label", light ? "Switch to Twilight (dark) mode" : "Switch to Dawn (light) mode");
     themeBtn.title = themeBtn.getAttribute("aria-label");
   };
   themeBtn.onclick = () => {
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
     store.set("theme", root.dataset.theme); paintTheme();
-    toast(root.dataset.theme === "light" ? "☀ Dawn mode" : "☾ Twilight mode");
+    toast(root.dataset.theme === "light" ? "Dawn mode" : "Twilight mode");
   };
-  paintTheme();
 
   /* ---------- Motion toggle ---------- */
   const motionBtn = document.getElementById("motion-btn");
   const paintMotion = () => {
     const on = root.dataset.motion !== "off";
-    motionBtn.innerHTML = on ? ICON.sparkOn : ICON.sparkOff;
-    motionBtn.setAttribute("aria-label", on ? "Turn off animations" : "Turn on animations");
+    motionBtn.innerHTML = icon(on ? "sparkles" : "pause"); paintIcons(motionBtn);
+    motionBtn.setAttribute("aria-label", on ? "Pause animations" : "Play animations");
     motionBtn.setAttribute("aria-pressed", String(!on));
     motionBtn.title = motionBtn.getAttribute("aria-label");
   };
   motionBtn.onclick = () => {
     root.dataset.motion = root.dataset.motion === "off" ? "on" : "off";
     store.set("motion", root.dataset.motion); paintMotion();
-    toast(root.dataset.motion === "off" ? "Animations paused" : "✦ Animations on");
+    toast(root.dataset.motion === "off" ? "Animations paused" : "Animations on");
   };
-  paintMotion();
 
   /* ---------- Mobile menu ---------- */
   const menuBtn = document.getElementById("menu-btn");
@@ -136,16 +147,19 @@
     links.classList.toggle("open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    menuBtn.innerHTML = open ? ICON.close : ICON.menu;
+    menuBtn.innerHTML = icon(open ? "x" : "menu"); paintIcons(menuBtn);
   };
   menuBtn.onclick = () => setMenu(!links.classList.contains("open"));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
+  paintIcons(); paintTheme(); paintMotion(); setMenu(false);
+
   /* ---------- Smooth page transitions ---------- */
   document.addEventListener("click", e => {
     const a = e.target.closest("a[href$='.html']");
-    if (a && "still" in root.dataset) { e.preventDefault(); location.href = a.href + "?still"; return; }
-    if (!a || a.target || e.ctrlKey || e.metaKey || e.shiftKey || root.dataset.motion === "off") return;
+    if (!a || a.target || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if ("still" in root.dataset) { e.preventDefault(); location.href = a.href + "?still"; return; }
+    if (root.dataset.motion === "off") return;
     e.preventDefault();
     document.body.classList.add("fade-out");
     setTimeout(() => (location.href = a.href), 220);
@@ -173,7 +187,7 @@
       for (const d of dots) {
         d.t += .03; d.x += d.vx; d.y += d.vy;
         const dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.hypot(dx, dy);
-        if (dist < 120 * devicePixelRatio) { d.x += dx / dist * 1.2; d.y += dy / dist * 1.2; }
+        if (dist < 120 * devicePixelRatio && dist > 0) { d.x += dx / dist * 1.2; d.y += dy / dist * 1.2; }
         if (d.y < -10) { d.y = H + 10; d.x = Math.random() * W; }
         if (d.x < -10) d.x = W + 10; if (d.x > W + 10) d.x = -10;
         const a = .35 + Math.sin(d.t) * .35;
@@ -182,18 +196,15 @@
         ctx.shadowBlur = 8 * devicePixelRatio; ctx.shadowColor = light ? "rgba(180,140,255,.8)" : "rgba(232,200,114,.9)";
         ctx.fill();
       }
-    }
+    } else if (root.dataset.motion === "off") ctx.clearRect(0, 0, W, H);
     requestAnimationFrame(tick);
   };
   tick();
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Reveal on scroll + count-up (re-run after dynamic content renders) ---------- */
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
   }, { threshold: .12 });
-  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 80}ms`; io.observe(el); });
-
-  /* ---------- Count-up numbers ---------- */
   const countIO = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (!en.isIntersecting) return;
@@ -202,5 +213,9 @@
       requestAnimationFrame(step); countIO.unobserve(el);
     });
   }, { threshold: .5 });
-  document.querySelectorAll("[data-count]").forEach(el => countIO.observe(el));
+  UI.observe = (scope = document) => {
+    scope.querySelectorAll(".reveal:not(.in)").forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 80}ms`; io.observe(el); });
+    scope.querySelectorAll("[data-count]").forEach(el => countIO.observe(el));
+  };
+  UI.observe();
 })();

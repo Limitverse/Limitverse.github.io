@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.github.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Admin · Hamnii</title>
+<meta name="description" content="Content management.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+<script src="js/theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.73.0/dist/umd/lucide.min.js" integrity="sha384-DdDSdhkTpRzHOpRXj0iG8b2rBu5xPWN5SFqnCEZ0YKb/Yh1Ymmc9PVsYEZZOq40r" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/admin.js" defer></script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="sparkle" aria-hidden="true"></i></span>Admin</a>
+    <div class="nav-tools">
+      <a class="btn btn-ghost small" href="index.html"><i data-lucide="eye" aria-hidden="true"></i> View site</a>
+      <button class="btn btn-ghost small" id="logout" type="button" hidden><i data-lucide="log-out" aria-hidden="true"></i> Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container admin">
+  <!-- Not configured -->
+  <section class="card auth-card" id="not-configured" hidden>
+    <h1>Database not connected</h1>
+    <p class="muted">Add the Supabase Project URL and publishable key to <code>js/config.js</code>, then reload this page.</p>
+  </section>
+
+  <!-- Login -->
+  <section class="card auth-card" id="login-view" hidden>
+    <div class="q-icon"><i data-lucide="lock" aria-hidden="true"></i></div>
+    <h1>Sign in</h1>
+    <p class="muted">Only the portfolio owner can sign in here.</p>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="login-pass">Password</label><input id="login-pass" type="password" autocomplete="current-password" required></div>
+      <p class="err-box" id="login-err" role="alert" hidden></p>
+      <button class="btn btn-primary wide" type="submit"><i data-lucide="log-in" aria-hidden="true"></i><span> Sign in</span></button>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="dash" id="dash" hidden>
+    <nav class="dash-nav" id="dash-nav" aria-label="Content sections"></nav>
+    <div class="dash-main">
+      <div class="dash-head">
+        <div><h1 id="sec-title"></h1><p class="muted" id="sec-sub"></p></div>
+        <button class="btn btn-primary" id="add-btn" type="button"><i data-lucide="plus" aria-hidden="true"></i> Add new</button>
+      </div>
+      <div id="sec-body"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Editor dialog -->
+<div class="modal" id="editor" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel wide" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <button class="icon-btn modal-close" type="button" data-close aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button>
+    <h2 id="editor-title"></h2>
+    <form id="editor-form" novalidate></form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

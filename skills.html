@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://api.github.com https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.github.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Skills __TITLE__ Certificates · Hamnii</title>
-<meta name="description" content="Hamnii's technical skills, soft skills and certificates.">
+<title>Skills __TITLE__amp; Certificates · Hamnii</title>
+<meta name="description" content="Technical skills, soft skills and certificates.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.73.0/dist/umd/lucide.min.js" integrity="sha384-DdDSdhkTpRzHOpRXj0iG8b2rBu5xPWN5SFqnCEZ0YKb/Yh1Ymmc9PVsYEZZOq40r" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/content.js" defer></script>
+<script src="js/data.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/pages.js" defer></script>
+<script src="js/render.js" defer></script>
 </head>
 <body>
 <main id="main" class="container">
@@ -22,49 +27,23 @@
     <p class="eyebrow">Chapter IV</p>
     <h1>Skills &amp; Certificates</h1>
     <p class="lead">The spells in my spellbook, and the scrolls that prove them.</p>
-    <div class="divider" aria-hidden="true">✦</div>
+    <div class="divider" aria-hidden="true"></div>
   </header>
-
   <section class="section">
-    <div class="legend" aria-label="Skill level legend"><span>✦ 0–40% Learning</span><span>✦✦ 40–70% Comfortable</span><span>✦✦✦ 70–100% Confident</span></div>
+    <div class="legend" aria-label="Skill level legend"><span><b>Learning</b> 0–39%</span><span><b>Comfortable</b> 40–69%</span><span><b>Confident</b> 70–100%</span></div>
     <div class="grid grid-2">
-      <div class="card reveal">
-        <h3>⌨ Technical</h3>
-        <div class="skill"><div class="skill-top"><span>HTML &amp; CSS</span><span>Confident</span></div><div class="bar"><i data-level="85"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>JavaScript</span><span>Comfortable</span></div><div class="bar"><i data-level="65"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Java</span><span>Comfortable</span></div><div class="bar"><i data-level="60"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>SQL / Databases</span><span>Comfortable</span></div><div class="bar"><i data-level="62"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Python</span><span>Learning</span></div><div class="bar"><i data-level="40"></i></div></div>
-      </div>
-      <div class="card reveal">
-        <h3>❀ Design &amp; Soft Skills</h3>
-        <div class="skill"><div class="skill-top"><span>UI/UX Design (Figma)</span><span>Confident</span></div><div class="bar"><i data-level="75"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Data Viz (Power BI)</span><span>Comfortable</span></div><div class="bar"><i data-level="60"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Communication</span><span>Confident</span></div><div class="bar"><i data-level="80"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Teamwork</span><span>Confident</span></div><div class="bar"><i data-level="85"></i></div></div>
-        <div class="skill"><div class="skill-top"><span>Problem Solving</span><span>Comfortable</span></div><div class="bar"><i data-level="70"></i></div></div>
-      </div>
+      <div class="card reveal"><h3 class="h-ico"><i data-lucide="code-xml" aria-hidden="true"></i> Technical</h3><div id="skills-technical"></div></div>
+      <div class="card reveal"><h3 class="h-ico"><i data-lucide="pen-tool" aria-hidden="true"></i> Design &amp; soft skills</h3><div id="skills-design"></div></div>
     </div>
-    <div class="card reveal mt">
-      <h3>🧰 Tools I use</h3>
-      <span class="tag">VS Code</span><span class="tag">Git &amp; GitHub</span><span class="tag">Figma</span><span class="tag">Power BI</span><span class="tag">MySQL</span><span class="tag">Canva</span><span class="tag">Microsoft Office</span><span class="tag">Linux / WSL</span>
-    </div>
+    <div class="card reveal mt"><h3 class="h-ico"><i data-lucide="toolbox" aria-hidden="true"></i> Tools I use</h3><div id="tools"></div></div>
   </section>
-
   <section class="section">
     <div class="page-head">
       <p class="eyebrow">Certificates</p>
       <h2>Scrolls of achievement</h2>
-      <p class="lead">Select a seal to view the certificate. <span class="placeholder-note">✎ Placeholders until your certs arrive</span></p>
+      <p class="lead">Select a certificate to view it.</p>
     </div>
-    <div class="grid grid-3">
-      <button class="card hoverable cert reveal" type="button" data-name="Certificate One"><div class="seal" aria-hidden="true">📜</div><h3>Certificate Title</h3><p class="muted">Issuer · Year</p></button>
-      <button class="card hoverable cert reveal" type="button" data-name="Certificate Two"><div class="seal" aria-hidden="true">🏅</div><h3>Certificate Title</h3><p class="muted">Issuer · Year</p></button>
-      <button class="card hoverable cert reveal" type="button" data-name="Certificate Three"><div class="seal" aria-hidden="true">🎖</div><h3>Certificate Title</h3><p class="muted">Issuer · Year</p></button>
-      <button class="card hoverable cert reveal" type="button" data-name="Certificate Four"><div class="seal" aria-hidden="true">📜</div><h3>Certificate Title</h3><p class="muted">Issuer · Year</p></button>
-      <button class="card hoverable cert reveal" type="button" data-name="Certificate Five"><div class="seal" aria-hidden="true">🏆</div><h3>Certificate Title</h3><p class="muted">Issuer · Year</p></button>
-      <button class="card hoverable cert reveal" type="button" data-name="Certificate Six"><div class="seal" aria-hidden="true">✨</div><h3>Certificate Title</h3><p class="muted">Issuer · Year</p></button>
-    </div>
+    <div class="grid grid-3" id="certs"></div>
   </section>
   <nav data-pager aria-label="Chapters"></nav>
 </main>

@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://api.github.com https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.github.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Beyond the Code · Hamnii</title>
-<meta name="description" content="Hamnii's music, hobbies and gallery.">
+<meta name="description" content="Music, hobbies and gallery.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.73.0/dist/umd/lucide.min.js" integrity="sha384-DdDSdhkTpRzHOpRXj0iG8b2rBu5xPWN5SFqnCEZ0YKb/Yh1Ymmc9PVsYEZZOq40r" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/content.js" defer></script>
+<script src="js/data.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/pages.js" defer></script>
+<script src="js/render.js" defer></script>
 </head>
 <body>
 <main id="main" class="container">
@@ -22,16 +27,15 @@
     <p class="eyebrow">Chapter V</p>
     <h1>Beyond the Code</h1>
     <p class="lead">The music, hobbies and small joys that keep my creativity alive.</p>
-    <div class="divider" aria-hidden="true">✦</div>
+    <div class="divider" aria-hidden="true"></div>
   </header>
-
   <section class="section">
     <div class="card player reveal" id="player">
       <div class="disc" aria-hidden="true"></div>
       <div>
         <p class="eyebrow">Now playing · my own song</p>
-        <h2>[Song Title]</h2>
-        <p class="muted">A short clip of a song I [wrote / sang / produced]. Press play whenever you're ready. It will never start on its own.</p>
+        <h2 data-bind="song_title"></h2>
+        <p class="muted" data-bind="song_desc"></p>
         <div class="controls">
           <button class="play-btn" type="button" aria-label="Play song"></button>
           <input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek">
@@ -39,32 +43,21 @@
         </div>
         <div class="controls">
           <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <label class="muted small" for="vol">Volume</label>
+          <label class="muted small h-ico" for="vol"><i data-lucide="volume-2" aria-hidden="true"></i> Volume</label>
           <input class="vol" id="vol" type="range" min="0" max="1" step="0.05" value="0.8">
         </div>
-        <p class="placeholder-note" id="player-note" hidden>✎ Song clip not added yet: put it at assets/audio/song.mp3</p>
-        <audio preload="metadata" src="assets/audio/song.mp3"></audio>
+        <p class="note" id="player-note" hidden>Song clip not added yet.</p>
+        <audio preload="metadata"></audio>
       </div>
     </div>
   </section>
-
   <section class="section">
     <div class="page-head"><p class="eyebrow">Hobbies</p><h2>When I'm not studying</h2></div>
-    <div class="grid grid-3">
-      <div class="card hoverable reveal"><div class="icon" aria-hidden="true">🎤</div><h3>Music</h3><p class="muted">Singing and songwriting. Describe your style or what inspires your songs.</p></div>
-      <div class="card hoverable reveal"><div class="icon" aria-hidden="true">🎮</div><h3>[Hobby Two]</h3><p class="muted">What you enjoy about it and what it taught you.</p></div>
-      <div class="card hoverable reveal"><div class="icon" aria-hidden="true">📚</div><h3>[Hobby Three]</h3><p class="muted">Keep it short, genuine and a little personal.</p></div>
-    </div>
+    <div class="grid grid-3" id="hobbies"></div>
   </section>
-
   <section class="section">
     <div class="page-head"><p class="eyebrow">Gallery</p><h2>Moments</h2><p class="lead">Snapshots from events, projects and everyday life.</p></div>
-    <div class="gallery">
-      <figure class="reveal"><figcaption><span class="ph" aria-hidden="true">🌸</span>Photo 1</figcaption></figure>
-      <figure class="reveal"><figcaption><span class="ph" aria-hidden="true">🌙</span>Photo 2</figcaption></figure>
-      <figure class="reveal"><figcaption><span class="ph" aria-hidden="true">✨</span>Photo 3</figcaption></figure>
-      <figure class="reveal"><figcaption><span class="ph" aria-hidden="true">🦋</span>Photo 4</figcaption></figure>
-    </div>
+    <div class="gallery" id="gallery"></div>
   </section>
   <nav data-pager aria-label="Chapters"></nav>
 </main>

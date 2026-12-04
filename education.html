@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://api.github.com https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.github.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Academic Journey · Hamnii</title>
-<meta name="description" content="Hamnii's academic history from SPM to diploma to UTeM.">
+<meta name="description" content="Academic history from SPM to diploma to UTeM.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.73.0/dist/umd/lucide.min.js" integrity="sha384-DdDSdhkTpRzHOpRXj0iG8b2rBu5xPWN5SFqnCEZ0YKb/Yh1Ymmc9PVsYEZZOq40r" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/content.js" defer></script>
+<script src="js/data.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/pages.js" defer></script>
+<script src="js/render.js" defer></script>
 </head>
 <body>
 <main id="main" class="container">
@@ -22,54 +27,11 @@
     <p class="eyebrow">Chapter II</p>
     <h1>Academic Journey</h1>
     <p class="lead">The path that shaped me, from first lessons to university. Select a milestone to read more.</p>
-    <div class="divider" aria-hidden="true">✦</div>
+    <div class="divider" aria-hidden="true"></div>
   </header>
-
   <section class="section">
-    <div class="center mb"><button class="btn btn-ghost" id="expand-all" type="button">Expand all</button></div>
-    <div class="timeline">
-      <article class="t-item card open reveal">
-        <button class="t-head" type="button" aria-expanded="true">
-          <div><div class="when">[2024] – PRESENT</div><h3>Bachelor of [Programme]</h3><div class="muted">Universiti Teknikal Malaysia Melaka (UTeM)</div></div>
-          <span class="chev" aria-hidden="true">▾</span>
-        </button>
-        <div class="t-body"><div>
-          <span class="tag">CGPA: [x.xx]</span><span class="tag">Faculty: FTMK</span>
-          <ul>
-            <li>Relevant courses: Human-Computer Interaction, [Course], [Course], [Course]</li>
-            <li>Key project: [name] (see Works)</li>
-            <li>Activities / clubs: [e.g. committee member of …]</li>
-          </ul>
-        </div></div>
-      </article>
-      <article class="t-item card reveal">
-        <button class="t-head" type="button" aria-expanded="false">
-          <div><div class="when">[2021] – [2024]</div><h3>Diploma in [Course]</h3><div class="muted">[Institution name]</div></div>
-          <span class="chev" aria-hidden="true">▾</span>
-        </button>
-        <div class="t-body"><div>
-          <span class="tag">CGPA: [x.xx]</span><span class="tag">Dean's List ×[n]</span>
-          <ul>
-            <li>Final year project: [title]</li>
-            <li>Industrial training at [company] (if any)</li>
-            <li>Achievements: [competition, award, role]</li>
-          </ul>
-        </div></div>
-      </article>
-      <article class="t-item card reveal">
-        <button class="t-head" type="button" aria-expanded="false">
-          <div><div class="when">[2016] – [2020]</div><h3>Sijil Pelajaran Malaysia (SPM)</h3><div class="muted">[School name]</div></div>
-          <span class="chev" aria-hidden="true">▾</span>
-        </button>
-        <div class="t-body"><div>
-          <span class="tag">Result: [e.g. 5A]</span>
-          <ul>
-            <li>Stream: [Science / ICT / …]</li>
-            <li>Co-curriculum: [club / sport / uniform body]</li>
-          </ul>
-        </div></div>
-      </article>
-    </div>
+    <div class="center mb"><button class="btn btn-ghost" id="expand-all" type="button"><i data-lucide="chevrons-up-down" aria-hidden="true"></i><span> Expand all</span></button></div>
+    <div class="timeline" id="timeline"></div>
   </section>
   <nav data-pager aria-label="Chapters"></nav>
 </main>

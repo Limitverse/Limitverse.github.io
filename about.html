@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://api.github.com https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.github.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>About Me · Hamnii</title>
-<meta name="description" content="About Hamnii: background and personal qualities.">
+<meta name="description" content="Background and personal qualities.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.73.0/dist/umd/lucide.min.js" integrity="sha384-DdDSdhkTpRzHOpRXj0iG8b2rBu5xPWN5SFqnCEZ0YKb/Yh1Ymmc9PVsYEZZOq40r" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/content.js" defer></script>
+<script src="js/data.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/pages.js" defer></script>
+<script src="js/render.js" defer></script>
 </head>
 <body>
 <main id="main" class="container">
@@ -22,24 +27,18 @@
     <p class="eyebrow">Chapter I</p>
     <h1>About Me</h1>
     <p class="lead">A little about the person behind this portfolio.</p>
-    <div class="divider" aria-hidden="true">✦</div>
+    <div class="divider" aria-hidden="true"></div>
   </header>
 
   <section class="section about-grid">
-    <div class="about-photo reveal"><div><span class="ph-icon" aria-hidden="true">❀</span><br>Your portrait here<br><small>(4:5 photo works best)</small></div></div>
+    <div class="about-photo reveal" id="about-photo"><div class="ph"><i data-lucide="user-round" aria-hidden="true"></i><span>Your portrait here</span><small>(4:5 photo works best)</small></div></div>
     <div class="reveal">
-      <span class="placeholder-note">✎ Placeholder: paste your bio here</span>
-      <h2>Hi, I'm Hamnii.</h2>
-      <p class="lead">I'm a [Year] student taking [Programme name] at Universiti Teknikal Malaysia Melaka (UTeM). Before UTeM, I completed my Diploma in [Course] at [Institution].</p>
-      <p>Write 2–3 sentences about what you enjoy building, what kind of problems you like to solve, and what you're looking for (for example an internship in software development or UI/UX). Keep it warm and honest: this is where recruiters decide if they want to keep reading.</p>
-      <ul class="facts">
-        <li><span aria-hidden="true">⌂</span><span>Based in [City], Malaysia</span></li>
-        <li><span aria-hidden="true">🎓</span><span>[Programme], UTeM · Expected graduation [Year]</span></li>
-        <li><span aria-hidden="true">🗣</span><span>Bahasa Melayu · English</span></li>
-        <li><span aria-hidden="true">✨</span><span>Looking for: internship in [field]</span></li>
-      </ul>
+      <h2>Hi, I'm <span data-bind="name">Hamnii</span>.</h2>
+      <p class="lead" data-bind="bio_lead"></p>
+      <p data-bind="bio_body"></p>
+      <ul class="facts" id="facts"></ul>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="assets/resume.pdf" download>⬇ Download résumé</a>
+        <a class="btn btn-primary" id="resume-btn" href="#"><i data-lucide="download" aria-hidden="true"></i><span> Download résumé</span></a>
         <a class="btn btn-ghost" href="contact.html">Say hello</a>
       </div>
     </div>
@@ -47,36 +46,11 @@
 
   <section class="section">
     <div class="page-head">
-      <p class="eyebrow">Personal Qualities</p>
+      <p class="eyebrow">Personal qualities</p>
       <h2>What I bring to the table</h2>
-      <p class="lead">Tap or press Enter on a card to reveal an example of each quality in action.</p>
+      <p class="lead">Tap a card, or press Enter on it, to see an example of each quality in action.</p>
     </div>
-    <div class="grid grid-3">
-      <div class="flip reveal" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner">
-        <div class="flip-face front"><div class="emoji" aria-hidden="true">🧭</div><h3>Curious</h3><span class="hint">TAP TO REVEAL ↻</span></div>
-        <div class="flip-face back"><p>I learn new tools on my own. Example: [how you taught yourself something for a project].</p></div>
-      </div></div>
-      <div class="flip reveal" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner">
-        <div class="flip-face front"><div class="emoji" aria-hidden="true">🤝</div><h3>Team Player</h3><span class="hint">TAP TO REVEAL ↻</span></div>
-        <div class="flip-face back"><p>Example: [a group project where you coordinated or supported the team].</p></div>
-      </div></div>
-      <div class="flip reveal" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner">
-        <div class="flip-face front"><div class="emoji" aria-hidden="true">🎨</div><h3>Creative</h3><span class="hint">TAP TO REVEAL ↻</span></div>
-        <div class="flip-face back"><p>I care about how things look and feel, like this portfolio's design.</p></div>
-      </div></div>
-      <div class="flip reveal" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner">
-        <div class="flip-face front"><div class="emoji" aria-hidden="true">🔍</div><h3>Detail-Oriented</h3><span class="hint">TAP TO REVEAL ↻</span></div>
-        <div class="flip-face back"><p>Example: [a bug you tracked down or a report you polished].</p></div>
-      </div></div>
-      <div class="flip reveal" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner">
-        <div class="flip-face front"><div class="emoji" aria-hidden="true">🌱</div><h3>Adaptable</h3><span class="hint">TAP TO REVEAL ↻</span></div>
-        <div class="flip-face back"><p>Moving from diploma to degree taught me to adapt quickly to new environments.</p></div>
-      </div></div>
-      <div class="flip reveal" tabindex="0" role="button" aria-pressed="false"><div class="flip-inner">
-        <div class="flip-face front"><div class="emoji" aria-hidden="true">⏳</div><h3>Reliable</h3><span class="hint">TAP TO REVEAL ↻</span></div>
-        <div class="flip-face back"><p>Example: [meeting a tight deadline, or a role where people depended on you].</p></div>
-      </div></div>
-    </div>
+    <div class="grid grid-3" id="qualities"></div>
   </section>
   <nav data-pager aria-label="Chapters"></nav>
 </main>
