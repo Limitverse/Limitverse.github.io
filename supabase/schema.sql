@@ -46,7 +46,7 @@ create table if not exists public.projects (
 );
 create table if not exists public.skills (
   id bigint generated always as identity primary key,
-  name text not null, grp text default 'technical' check (grp in ('technical','design','tool')),
+  name text not null, grp text default 'technical' check (grp in ('technical','design','tool','learning')),
   level int default 50 check (level between 0 and 100), evidence text default '', sort int default 0
 );
 create table if not exists public.certificates (

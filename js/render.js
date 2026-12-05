@@ -192,7 +192,7 @@
       box.append(li);
     });
   };
-  fillSkills("#skills-technical", "technical"); fillSkills("#skills-design", "design"); fillSkills("#tools", "tool");
+  fillSkills("#skills-technical", "technical"); fillSkills("#skills-design", "design"); fillSkills("#tools", "tool"); fillSkills("#learning", "learning");
   const CERT_GROUPS = [
     ["certification", "Certifications", "badge-check"],
     ["award", "Honours & awards", "trophy"],

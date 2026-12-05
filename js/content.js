@@ -5,13 +5,13 @@ window.DEFAULT_CONTENT = {
   "name": "Irfan Afham Bin Zanodin",
   "roles": [
    "Computer Science Student at UTeM",
-   "Software Developer in the Making",
+   "Aspiring DevSecOps Engineer",
    "Game Developer (Godot)",
    "CompTIA Security+ Certified"
   ],
-  "intro": "Welcome to my enchanted atlas: a collection of my studies, projects and the little things that make me who I am. Wander through each chapter to discover my journey.",
+  "intro": "Life is a story and you are the writer. This is mine so far: what I've studied, built and won, and where I'm heading next.",
   "bio_lead": "I'm a second-year Computer Science (Software Development) student at Universiti Teknikal Malaysia Melaka (UTeM). Before UTeM, I completed a Diploma in Information Technology (Digital Technology) at Politeknik Mersing Johor with a CGPA of 3.76.",
-  "bio_body": "Write 2–3 sentences about what you enjoy building, what kind of problems you like to solve, and what you're looking for. Keep it warm and honest: this is where recruiters decide if they want to keep reading.",
+  "bio_body": "I'm working toward DevSecOps: building software with security designed in from the start, not bolted on at the end. My degree teaches me how systems are built; Security+ and pentesting practice teach me how they break. I'm looking for a 2027 internship in software development, DevOps or cybersecurity.",
   "location": "Johor Bahru, Johor · studying in Melaka",
   "programme": "Bachelor of Computer Science (Software Development) with Honours, UTeM · Year 2",
   "languages": "Bahasa Melayu · English",
@@ -41,13 +41,13 @@ window.DEFAULT_CONTENT = {
   {
    "title": "Creative",
    "icon": "palette",
-   "example": "I care about how things look and feel, like this portfolio's design.",
+   "example": "I produce orchestral and cinematic music and write poetry. One of my songs is on the Beyond page.",
    "sort": 3
   },
   {
-   "title": "Detail-Oriented",
-   "icon": "search",
-   "example": "Example: [a bug you tracked down or a report you polished].",
+   "title": "Goes Deep",
+   "icon": "telescope",
+   "example": "I pick one topic and stay with it for the long run. Right now that's security, working up from OverTheWire Bandit.",
    "sort": 4
   },
   {
@@ -58,8 +58,8 @@ window.DEFAULT_CONTENT = {
   },
   {
    "title": "Reliable",
-   "icon": "hourglass",
-   "example": "Example: [meeting a tight deadline, or a role where people depended on you].",
+   "icon": "clock",
+   "example": "I'm always on time and deliver what's needed by the deadline. I kept that up through my 20-week internship at Inspur Tech.",
    "sort": 6
   }
  ],
@@ -291,6 +291,48 @@ window.DEFAULT_CONTENT = {
    "evidence": "Everyday development environment",
    "level": 0,
    "sort": 7
+  },
+  {
+   "name": "Networking (Cisco IOS, GNS3)",
+   "grp": "tool",
+   "evidence": "WAN design report: VLANs, eBGP, IPSec VPN, ACLs, router hardening",
+   "level": 0,
+   "sort": 8
+  },
+  {
+   "name": "draw.io",
+   "grp": "design",
+   "evidence": "Flowcharts, ERDs and system design for coursework projects",
+   "level": 0,
+   "sort": 5
+  },
+  {
+   "name": "OverTheWire, TryHackMe, HackTheBox",
+   "grp": "learning",
+   "evidence": "Pentesting path: started Bandit, then TryHackMe and HackTheBox",
+   "level": 0,
+   "sort": 1
+  },
+  {
+   "name": "DevSecOps fundamentals",
+   "grp": "learning",
+   "evidence": "CI/CD pipelines with security checks built in",
+   "level": 0,
+   "sort": 2
+  },
+  {
+   "name": "LLM security",
+   "grp": "learning",
+   "evidence": "How AI models are attacked and defended",
+   "level": 0,
+   "sort": 3
+  },
+  {
+   "name": "Python scripting",
+   "grp": "learning",
+   "evidence": "Automation and security tooling",
+   "level": 0,
+   "sort": 4
   }
  ],
  "certificates": [
@@ -415,19 +457,19 @@ window.DEFAULT_CONTENT = {
   {
    "title": "Poetry",
    "icon": "feather",
-   "description": "I lose myself in poetry. It taught me that every word should earn its place, in a poem or on a screen.",
+   "description": "Walt Whitman is my favourite poet. A line I keep coming back to: \"The others are as good as he, only he sees it and they do not.\"",
    "sort": 2
   },
   {
    "title": "Photography",
    "icon": "camera",
-   "description": "Chasing light, angles and quiet everyday moments. A few of my frames are in the gallery below.",
+   "description": "I take photos of light and everyday places. A few are in the gallery below.",
    "sort": 3
   },
   {
    "title": "Music",
    "icon": "music",
-   "description": "Producing my own songs. The track above is a work in progress.",
+   "description": "Orchestral and cinematic music production. The track above is a work in progress.",
    "sort": 4
   }
  ],
