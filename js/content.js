@@ -19,11 +19,11 @@ window.DEFAULT_CONTENT = {
   "email": "irfanafhm@gmail.com",
   "linkedin_url": "https://www.linkedin.com/in/irfan-afham-206b82301/",
   "github_user": "Limitverse",
-  "photo_url": "assets/photos/portrait.jpg",
+  "photo_url": "assets/photos/portrait-v2.jpg",
   "resume_url": "assets/docs/Irfan_Afham_Resume.pdf",
-  "song_title": "I'll Always Be Here",
+  "song_title": "My Heart, My Instrument",
   "song_desc": "A song I'm producing. This is a work-in-progress cut. Press play whenever you're ready; it never starts on its own.",
-  "song_url": "assets/audio/always-be-here.mp3"
+  "song_url": "assets/audio/my-heart-my-instrument.mp3"
  },
  "qualities": [
   {
