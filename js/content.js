@@ -20,7 +20,7 @@ window.DEFAULT_CONTENT = {
   "linkedin_url": "https://www.linkedin.com/in/irfan-afham-206b82301/",
   "github_user": "Limitverse",
   "photo_url": "assets/photos/portrait.jpg",
-  "resume_url": "",
+  "resume_url": "assets/docs/Irfan_Afham_Resume.pdf",
   "song_title": "I'll Always Be Here",
   "song_desc": "A song I'm producing. This is a work-in-progress cut. Press play whenever you're ready; it never starts on its own.",
   "song_url": "assets/audio/always-be-here.mp3"
@@ -100,12 +100,13 @@ window.DEFAULT_CONTENT = {
    "category": "web",
    "icon": "gamepad-2",
    "year": "2024",
-   "role": "Game developer (Godot)",
+   "role": "Game & back-end developer",
    "team": "Team of 3 · Final year project",
    "summary": "A game-based learning platform where students play online checkers and must answer lecturer-validated questions to win moves and points.",
-   "detail": "Built for Politeknik METrO Johor Bahru as our diploma final year project. Students compete in online checkers and answer questions from their opponent's question bank, while lecturers validate questions and track performance through rankings and reports. I built the games in Godot Engine 4.3, the checkers game and the Cat Conquest mini-game, and helped coordinate tasks to keep the team on schedule. The platform runs on Laravel with OTP login, CSRF protection, rate limiting and OWASP ZAP penetration testing. It went on to win Gold at the Virtual Innovation Competition 2025, Silver at IRISE 2025 and PIEx V16, and the GreeNEXT sustainability award.",
+   "detail": "Built for Politeknik METrO Johor Bahru as our diploma final year project. Students compete in online checkers and answer questions from their opponent's question bank, while lecturers validate questions and track performance through rankings and reports. I built the games in Godot Engine 4.3 with GDScript, the checkers game and the Cat Conquest mini-game, worked on the Laravel back end, and helped coordinate tasks to keep the team on schedule. The platform uses OTP login, CSRF protection, rate limiting and OWASP ZAP penetration testing. It went on to win Gold at the Virtual Innovation Competition 2025, Silver at IRISE 2025 and PIEx V16, and the GreeNEXT sustainability award.",
    "tools": [
     "Godot Engine 4.3",
+    "GDScript",
     "Laravel 10",
     "PHP 8.3",
     "MySQL",
@@ -167,56 +168,80 @@ window.DEFAULT_CONTENT = {
   {
    "name": "JavaScript",
    "grp": "technical",
-   "level": 65,
+   "level": 70,
    "sort": 2
+  },
+  {
+   "name": "PHP & Laravel",
+   "grp": "technical",
+   "level": 70,
+   "sort": 3
+  },
+  {
+   "name": "SQL (MySQL, SQL Server)",
+   "grp": "technical",
+   "level": 70,
+   "sort": 4
+  },
+  {
+   "name": "GDScript (Godot)",
+   "grp": "technical",
+   "level": 70,
+   "sort": 5
   },
   {
    "name": "Java",
    "grp": "technical",
    "level": 60,
-   "sort": 3
-  },
-  {
-   "name": "SQL / Databases",
-   "grp": "technical",
-   "level": 62,
-   "sort": 4
+   "sort": 6
   },
   {
    "name": "Python",
    "grp": "technical",
-   "level": 40,
-   "sort": 5
+   "level": 55,
+   "sort": 7
   },
   {
-   "name": "UI/UX Design (Figma)",
-   "grp": "design",
-   "level": 75,
-   "sort": 1
-  },
-  {
-   "name": "Data Viz (Power BI)",
-   "grp": "design",
-   "level": 60,
-   "sort": 2
-  },
-  {
-   "name": "Communication",
-   "grp": "design",
-   "level": 80,
-   "sort": 3
+   "name": "C# & .NET",
+   "grp": "technical",
+   "level": 50,
+   "sort": 8
   },
   {
    "name": "Teamwork",
    "grp": "design",
    "level": 85,
+   "sort": 1
+  },
+  {
+   "name": "Leadership",
+   "grp": "design",
+   "level": 80,
+   "sort": 2
+  },
+  {
+   "name": "Critical Thinking",
+   "grp": "design",
+   "level": 75,
+   "sort": 3
+  },
+  {
+   "name": "UI/UX Design (Figma)",
+   "grp": "design",
+   "level": 70,
    "sort": 4
   },
   {
-   "name": "Problem Solving",
+   "name": "Photo & Video Editing",
    "grp": "design",
    "level": 70,
    "sort": 5
+  },
+  {
+   "name": "Data Viz (Power BI)",
+   "grp": "design",
+   "level": 60,
+   "sort": 6
   },
   {
    "name": "VS Code",
@@ -225,19 +250,19 @@ window.DEFAULT_CONTENT = {
    "sort": 1
   },
   {
-   "name": "Git & GitHub",
+   "name": "Visual Studio",
    "grp": "tool",
    "level": 0,
    "sort": 2
   },
   {
-   "name": "Figma",
+   "name": "Godot Engine",
    "grp": "tool",
    "level": 0,
    "sort": 3
   },
   {
-   "name": "Power BI",
+   "name": "Laragon / XAMPP",
    "grp": "tool",
    "level": 0,
    "sort": 4
@@ -249,22 +274,100 @@ window.DEFAULT_CONTENT = {
    "sort": 5
   },
   {
-   "name": "Supabase",
+   "name": "Microsoft SQL Server",
    "grp": "tool",
    "level": 0,
    "sort": 6
   },
   {
-   "name": "Microsoft Office",
+   "name": "Bootstrap",
    "grp": "tool",
    "level": 0,
    "sort": 7
   },
   {
-   "name": "Linux / WSL",
+   "name": "Vue",
    "grp": "tool",
    "level": 0,
    "sort": 8
+  },
+  {
+   "name": "WordPress",
+   "grp": "tool",
+   "level": 0,
+   "sort": 9
+  },
+  {
+   "name": "Android Studio",
+   "grp": "tool",
+   "level": 0,
+   "sort": 10
+  },
+  {
+   "name": "NetBeans",
+   "grp": "tool",
+   "level": 0,
+   "sort": 11
+  },
+  {
+   "name": "C++",
+   "grp": "tool",
+   "level": 0,
+   "sort": 12
+  },
+  {
+   "name": "Visual Basic",
+   "grp": "tool",
+   "level": 0,
+   "sort": 13
+  },
+  {
+   "name": "Git & GitHub",
+   "grp": "tool",
+   "level": 0,
+   "sort": 14
+  },
+  {
+   "name": "Supabase",
+   "grp": "tool",
+   "level": 0,
+   "sort": 15
+  },
+  {
+   "name": "Figma",
+   "grp": "tool",
+   "level": 0,
+   "sort": 16
+  },
+  {
+   "name": "Power BI",
+   "grp": "tool",
+   "level": 0,
+   "sort": 17
+  },
+  {
+   "name": "Adobe Photoshop",
+   "grp": "tool",
+   "level": 0,
+   "sort": 18
+  },
+  {
+   "name": "Adobe Premiere Pro",
+   "grp": "tool",
+   "level": 0,
+   "sort": 19
+  },
+  {
+   "name": "Linux / WSL",
+   "grp": "tool",
+   "level": 0,
+   "sort": 20
+  },
+  {
+   "name": "Microsoft Office",
+   "grp": "tool",
+   "level": 0,
+   "sort": 21
   }
  ],
  "certificates": [
@@ -339,6 +442,16 @@ window.DEFAULT_CONTENT = {
    "sort": 7
   },
   {
+   "title": "Bronze Medal, PolyCCSkills 2024",
+   "category": "award",
+   "issuer": "IT Software Solution for Business · National level",
+   "year": "2024",
+   "icon": "medal",
+   "image_url": "",
+   "description": "National-level skills competition for polytechnics and community colleges, 1 to 4 July 2024.",
+   "sort": 8
+  },
+  {
    "title": "WorldSkills Malaysia Belia 2024",
    "category": "competition",
    "issuer": "Department of Skills Development (JPK)",
@@ -346,7 +459,7 @@ window.DEFAULT_CONTENT = {
    "icon": "code-xml",
    "image_url": "assets/certs/worldskills-2024.jpg",
    "description": "Pre-qualifying round in IT Software Solutions for Business, held at UTeM on 14 to 15 May 2024.",
-   "sort": 8
+   "sort": 9
   },
   {
    "title": "PPKomp 2024 Programming Competition",
@@ -356,7 +469,7 @@ window.DEFAULT_CONTENT = {
    "icon": "terminal",
    "image_url": "assets/certs/ppkomp-2024.jpg",
    "description": "Competed in the Tengah category on 11 May 2024.",
-   "sort": 9
+   "sort": 10
   },
   {
    "title": "PolyCC Large Language Model League 2024",
@@ -365,8 +478,8 @@ window.DEFAULT_CONTENT = {
    "year": "2024",
    "icon": "bot",
    "image_url": "assets/certs/aws-llm-league.jpg",
-   "description": "Took part in the LLM League, 13 August to 3 September 2024.",
-   "sort": 10
+   "description": "Generative AI competition using Llama 3 on AWS SageMaker, 13 August to 3 September 2024.",
+   "sort": 11
   }
  ],
  "hobbies": [
