@@ -351,8 +351,8 @@ p { margin: 0 0 1em; }
 .eq i:nth-child(2) { animation-delay: -.3s !important; } .eq i:nth-child(3) { animation-delay: -.6s !important; } .eq i:nth-child(4) { animation-delay: -.15s !important; }
 @keyframes eq { 0%,100% { height: 25%; } 50% { height: 100%; } }
 
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-.gallery figure { margin: 0; border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 1; background: var(--surface-2); display: grid; place-items: center; color: var(--muted); font-size: .85rem; text-align: center; border: 1px solid var(--border); position: relative; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.gallery figure { margin: 0; border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 3 / 4; background: var(--surface-2); display: grid; place-items: center; color: var(--muted); font-size: .85rem; text-align: center; border: 1px solid var(--border); position: relative; }
 .gallery figure .ph { font-size: 2.2rem; display: block; margin-bottom: 4px; }
 
 /* ---------- Contact ---------- */

@@ -12,18 +12,18 @@ window.DEFAULT_CONTENT = {
   "intro": "Welcome to my enchanted atlas: a collection of my studies, projects and the little things that make me who I am. Wander through each chapter to discover my journey.",
   "bio_lead": "I'm a second-year Computer Science (Software Development) student at Universiti Teknikal Malaysia Melaka (UTeM). Before UTeM, I completed a Diploma in Information Technology (Digital Technology) at Politeknik Mersing Johor with a CGPA of 3.76.",
   "bio_body": "Write 2–3 sentences about what you enjoy building, what kind of problems you like to solve, and what you're looking for. Keep it warm and honest: this is where recruiters decide if they want to keep reading.",
-  "location": "[City], Malaysia",
+  "location": "Johor Bahru, Johor · studying in Melaka",
   "programme": "Bachelor of Computer Science (Software Development) with Honours, UTeM · Year 2",
   "languages": "Bahasa Melayu · English",
-  "availability": "Open to internship in [field] from [Month Year]",
+  "availability": "Open to internship opportunities in 2027",
   "email": "irfanafhm@gmail.com",
-  "linkedin_url": "https://www.linkedin.com/",
+  "linkedin_url": "https://www.linkedin.com/in/irfan-afham-206b82301/",
   "github_user": "Limitverse",
-  "photo_url": "",
+  "photo_url": "assets/photos/portrait.jpg",
   "resume_url": "",
-  "song_title": "[Song Title]",
-  "song_desc": "A short clip of a song I [wrote / sang / produced]. Press play whenever you're ready. It never starts on its own.",
-  "song_url": ""
+  "song_title": "I'll Always Be Here",
+  "song_desc": "A song I'm producing. This is a work-in-progress cut. Press play whenever you're ready; it never starts on its own.",
+  "song_url": "assets/audio/always-be-here.mp3"
  },
  "qualities": [
   {
@@ -371,43 +371,49 @@ window.DEFAULT_CONTENT = {
  ],
  "hobbies": [
   {
-   "title": "Music",
-   "icon": "mic-vocal",
-   "description": "Singing and songwriting. Describe your style or what inspires your songs.",
+   "title": "Reading novels",
+   "icon": "book-open",
+   "description": "I'm drawn to fiction that asks big questions. A recent read: The Stranger by Albert Camus.",
    "sort": 1
   },
   {
-   "title": "[Hobby Two]",
-   "icon": "gamepad-2",
-   "description": "What you enjoy about it and what it taught you.",
+   "title": "Poetry",
+   "icon": "feather",
+   "description": "I lose myself in poetry. It taught me that every word should earn its place, in a poem or on a screen.",
    "sort": 2
   },
   {
-   "title": "[Hobby Three]",
-   "icon": "book-open",
-   "description": "Keep it short, genuine and a little personal.",
+   "title": "Photography",
+   "icon": "camera",
+   "description": "Chasing light, angles and quiet everyday moments. A few of my frames are in the gallery below.",
    "sort": 3
+  },
+  {
+   "title": "Music",
+   "icon": "music",
+   "description": "Producing my own songs. The track above is a work in progress.",
+   "sort": 4
   }
  ],
  "gallery": [
   {
-   "caption": "Photo 1",
-   "image_url": "",
+   "caption": "Afternoon light",
+   "image_url": "assets/photos/afternoon-light.jpg",
    "sort": 1
   },
   {
-   "caption": "Photo 2",
-   "image_url": "",
+   "caption": "Night shoot",
+   "image_url": "assets/photos/night-shoot.jpg",
    "sort": 2
   },
   {
-   "caption": "Photo 3",
-   "image_url": "",
+   "caption": "Through a fisheye lens",
+   "image_url": "assets/photos/fisheye-sky.jpg",
    "sort": 3
   },
   {
-   "caption": "Photo 4",
-   "image_url": "",
+   "caption": "Coffee and code",
+   "image_url": "assets/photos/coffee-and-code.jpg",
    "sort": 4
   }
  ]

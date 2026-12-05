@@ -14,3 +14,18 @@ insert into public.projects (title, category, icon, year, role, team, summary, d
 
 update public.qualities set example = 'In my final year project I kept our team of three on schedule, following up on tasks so we finished on time and went on to win four awards.' where title = 'Team Player';
 update public.qualities set example = 'I learned Godot Engine to build the games for my final year project, and taught myself Supabase and Vercel to build this portfolio.' where title = 'Curious';
+
+-- Photo, location, links, song, hobbies and gallery
+update public.profile set location = 'Johor Bahru, Johor · studying in Melaka', availability = 'Open to internship opportunities in 2027', linkedin_url = 'https://www.linkedin.com/in/irfan-afham-206b82301/', photo_url = 'assets/photos/portrait.jpg', song_title = 'I''ll Always Be Here', song_desc = 'A song I''m producing. This is a work-in-progress cut. Press play whenever you''re ready; it never starts on its own.', song_url = 'assets/audio/always-be-here.mp3', updated_at = now() where id = 1;
+delete from public.hobbies;
+insert into public.hobbies (title, icon, description, sort) values
+  ('Reading novels', 'book-open', 'I''m drawn to fiction that asks big questions. A recent read: The Stranger by Albert Camus.', 1),
+  ('Poetry', 'feather', 'I lose myself in poetry. It taught me that every word should earn its place, in a poem or on a screen.', 2),
+  ('Photography', 'camera', 'Chasing light, angles and quiet everyday moments. A few of my frames are in the gallery below.', 3),
+  ('Music', 'music', 'Producing my own songs. The track above is a work in progress.', 4);
+delete from public.gallery;
+insert into public.gallery (caption, image_url, sort) values
+  ('Afternoon light', 'assets/photos/afternoon-light.jpg', 1),
+  ('Night shoot', 'assets/photos/night-shoot.jpg', 2),
+  ('Through a fisheye lens', 'assets/photos/fisheye-sky.jpg', 3),
+  ('Coffee and code', 'assets/photos/coffee-and-code.jpg', 4);
