@@ -635,9 +635,9 @@ main > header.page-head .lead { color: #2b3550; }
 .portrait-wrap { aspect-ratio: 4 / 5; }
 .portrait-ring { inset: 16px -16px -16px 16px; border: 0; border-radius: 0; opacity: 1; background: var(--accent-2); clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); }
 .portrait { border-radius: 0; border: 0; clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); background: #fff; }
-/* Cut-out photo (no backdrop) in a blue duotone, standing in front of a slanted panel */
+/* Cut-out photo (no backdrop) in natural colour, standing in front of a slanted panel */
 .portrait { background: transparent; clip-path: none; overflow: visible; display: block; }
-.portrait img, .about-photo img { object-fit: contain; object-position: center bottom; filter: grayscale(1) sepia(1) hue-rotate(185deg) saturate(1.8) contrast(1.15) brightness(1.05); }
+.portrait img, .about-photo img { object-fit: contain; object-position: center bottom; filter: none; }
 .portrait-ring { inset: 22% 4% 0 8%; }
 .about-photo { position: relative; background: linear-gradient(transparent 22%, var(--accent-2) 22%); }
 
