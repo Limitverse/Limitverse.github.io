@@ -45,9 +45,9 @@ window.DEFAULT_CONTENT = {
    "sort": 3
   },
   {
-   "title": "Goes Deep",
-   "icon": "telescope",
-   "example": "I pick one topic and stay with it for the long run. Right now that's security, working up from OverTheWire Bandit.",
+   "title": "Detail-Oriented",
+   "icon": "search-check",
+   "example": "I'm detailed and a bit of a perfectionist. I may take longer to get started, but I don't hand anything in until it's work I'm satisfied with.",
    "sort": 4
   },
   {
