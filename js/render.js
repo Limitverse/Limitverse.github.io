@@ -69,8 +69,8 @@
   }
   const stats = $("#stats");
   if (stats) {
-    const tools = (C.skills || []).length;
-    [[C.projects.length, "Projects built"], [C.certificates.length, "Certificates"], [tools, "Skills & tools"], [C.education.length, "Learning milestones"]]
+    const cat = k => (C.certificates || []).filter(c => (c.category || "certification") === k).length;
+    [[C.projects.length, "Projects"], [cat("certification"), "Certifications"], [cat("award"), "Awards"], [cat("competition"), "Competitions"]]
       .forEach(([n, label]) => { const s = el("div", "stat"); const num = el("div", "n", "0"); num.dataset.count = n; s.append(num, el("span", "muted", label)); stats.append(s); });
   }
 
@@ -91,19 +91,25 @@
     if (u) { resume.href = u; resume.target = "_blank"; resume.rel = "noopener"; }
     else { resume.removeAttribute("href"); resume.classList.add("disabled"); resume.setAttribute("aria-disabled", "true"); resume.lastChild.textContent = " Résumé coming soon"; }
   }
+  // Qualities: overlapping circles. Select one to read a real example (no self-ratings).
   const qualities = $("#qualities");
-  if (qualities) C.qualities.forEach(q => {
-    const card = el("div", "flip reveal"); card.tabIndex = 0; card.setAttribute("role", "button"); card.setAttribute("aria-pressed", "false");
-    card.setAttribute("aria-label", `${q.title}: reveal example`);
-    const inner = el("div", "flip-inner");
-    const front = el("div", "flip-face front"); const ic = el("div", "q-icon"); ic.append(ico(q.icon));
-    front.append(ic, el("h3", null, q.title), el("span", "hint", "Tap to reveal"));
-    const back = el("div", "flip-face back"); back.append(el("p", null, q.example));
-    inner.append(front, back); card.append(inner); qualities.append(card);
-    const flip = () => { card.classList.toggle("flipped"); card.setAttribute("aria-pressed", card.classList.contains("flipped")); };
-    card.addEventListener("click", flip);
-    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
-  });
+  if (qualities) {
+    const out = el("div", "venn-detail"); out.setAttribute("aria-live", "polite");
+    const intro = el("p", "muted", "Select a circle to see an example.");
+    out.append(intro);
+    C.qualities.forEach((q, i) => {
+      const b = el("button", "venn-c reveal"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.style.setProperty("--i", i);
+      const ic = el("span", "venn-ico"); ic.append(ico(q.icon));
+      b.append(ic, el("span", "venn-t", q.title), el("span", "venn-bar", "See example"));
+      b.addEventListener("click", () => {
+        $$(".venn-c", qualities).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        const h = el("h3", "label-bar", q.title); out.replaceChildren(h, el("p", null, q.example));
+      });
+      qualities.append(b);
+    });
+    qualities.after(out);
+  }
 
   /* ---------- Education ---------- */
   const timeline = $("#timeline");

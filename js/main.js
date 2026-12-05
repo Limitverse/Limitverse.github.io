@@ -30,6 +30,8 @@
   const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const here = file.endsWith(".html") ? file : (file ? file + ".html" : "index.html"); // Vercel clean URLs
   const current = PAGES.findIndex(p => p.href === here);
+  const band = document.querySelector("main > header.page-head");
+  if (band && current >= 0) band.dataset.num = String(current).padStart(2, "0");
 
 
   /* ---------- Header ---------- */
@@ -60,7 +62,7 @@
     const pct = (current / (PAGES.length - 1)) * 100;
     trailSlot.className = "trail";
     trailSlot.innerHTML = `
-      <p class="trail-title">Your place in the story</p>
+      <p class="trail-title"><small>Guide</small>Where do you want to go next?</p>
       <div class="trail-track">
       <span class="trail-line" aria-hidden="true"><span class="trail-fill" data-fill="${pct}"></span></span>
       <ol class="trail-steps">

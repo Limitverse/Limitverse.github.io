@@ -25,24 +25,26 @@
 <main id="main">
   <section class="hero container">
     <div class="hero-inner">
-      <div>
-        <h1 class="hero-title"><span class="hello">Hello, I'm</span> <em class="name-accent" data-bind="name">Irfan Afham</em></h1>
+      <div class="status">
+        <p class="pill">Profile</p>
+        <h1 class="hero-title"><span class="hello">Hello, I'm</span> <span class="name-accent" data-bind="name">Irfan Afham</span></h1>
+        <div class="hero-stats" id="stats"></div>
         <p class="roles" id="roles"></p>
-        <p class="lead" data-bind="intro"></p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="projects.html"><i data-lucide="folder-open" aria-hidden="true"></i> Explore my works</a>
-          <a class="btn btn-ghost" href="contact.html"><i data-lucide="mail" aria-hidden="true"></i> Get in touch</a>
-        </div>
       </div>
       <div class="portrait-wrap">
         <div class="portrait-ring" aria-hidden="true"></div>
         <div class="portrait" id="portrait"><div class="ph"><i data-lucide="user-round" aria-hidden="true"></i><span>Your photo here</span></div></div>
+        <span class="portrait-tag" aria-hidden="true">DevSecOps</span>
       </div>
     </div>
-  </section>
-
-  <section class="section container">
-    <div class="stats card reveal" id="stats"></div>
+    <p class="lead hero-intro" data-bind="intro"></p>
+    <div class="guide">
+      <p class="guide-q"><small>Guide</small>Where do you want to go?</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="projects.html"><i data-lucide="folder-open" aria-hidden="true"></i> Explore my works</a>
+        <a class="btn btn-ghost" href="contact.html"><i data-lucide="mail" aria-hidden="true"></i> Get in touch</a>
+      </div>
+    </div>
   </section>
 
   <section class="section container">
@@ -52,12 +54,12 @@
       <p class="lead">Each page of this portfolio is a chapter of my story. Start anywhere.</p>
     </div>
     <div class="chapter-menu">
-      <a class="card hoverable chapter reveal" href="about.html"><span class="num">Chapter I</span><div class="icon"><i data-lucide="flower-2" aria-hidden="true"></i></div><h3>About Me</h3><p class="muted">Who I am, what I value and the qualities I bring to a team.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
-      <a class="card hoverable chapter reveal" href="education.html"><span class="num">Chapter II</span><div class="icon"><i data-lucide="graduation-cap" aria-hidden="true"></i></div><h3>Academic Journey</h3><p class="muted">From school to diploma to degree at UTeM.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
-      <a class="card hoverable chapter reveal" href="projects.html"><span class="num">Chapter III</span><div class="icon"><i data-lucide="folder-open" aria-hidden="true"></i></div><h3>Works</h3><p class="muted">Projects I've designed and built, plus live code from GitHub.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
-      <a class="card hoverable chapter reveal" href="skills.html"><span class="num">Chapter IV</span><div class="icon"><i data-lucide="wand-sparkles" aria-hidden="true"></i></div><h3>Skills &amp; Certificates</h3><p class="muted">My toolkit, and the certificates I've earned along the way.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
-      <a class="card hoverable chapter reveal" href="beyond.html"><span class="num">Chapter V</span><div class="icon"><i data-lucide="music" aria-hidden="true"></i></div><h3>Beyond the Code</h3><p class="muted">Music, hobbies and the things that inspire me.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
-      <a class="card hoverable chapter reveal" href="contact.html"><span class="num">Epilogue</span><div class="icon"><i data-lucide="mail" aria-hidden="true"></i></div><h3>Contact</h3><p class="muted">Internships, projects or questions.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
+      <a class="card hoverable chapter reveal" href="about.html"><span class="num">CH.1</span><div class="icon"><i data-lucide="flower-2" aria-hidden="true"></i></div><h3>About Me</h3><p class="muted">Who I am, what I value and the qualities I bring to a team.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
+      <a class="card hoverable chapter reveal" href="education.html"><span class="num">CH.2</span><div class="icon"><i data-lucide="graduation-cap" aria-hidden="true"></i></div><h3>Academic Journey</h3><p class="muted">From school to diploma to degree at UTeM.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
+      <a class="card hoverable chapter reveal" href="projects.html"><span class="num">CH.3</span><div class="icon"><i data-lucide="folder-open" aria-hidden="true"></i></div><h3>Works</h3><p class="muted">Projects I've designed and built, plus live code from GitHub.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
+      <a class="card hoverable chapter reveal" href="skills.html"><span class="num">CH.4</span><div class="icon"><i data-lucide="wand-sparkles" aria-hidden="true"></i></div><h3>Skills &amp; Certificates</h3><p class="muted">My toolkit, and the certificates I've earned along the way.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
+      <a class="card hoverable chapter reveal" href="beyond.html"><span class="num">CH.5</span><div class="icon"><i data-lucide="music" aria-hidden="true"></i></div><h3>Beyond the Code</h3><p class="muted">Music, hobbies and the things that inspire me.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
+      <a class="card hoverable chapter reveal" href="contact.html"><span class="num">END</span><div class="icon"><i data-lucide="mail" aria-hidden="true"></i></div><h3>Contact</h3><p class="muted">Internships, projects or questions.</p><span class="go">Read chapter <i data-lucide="arrow-right" aria-hidden="true"></i></span></a>
     </div>
   </section>
 </main>
