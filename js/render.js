@@ -197,23 +197,16 @@
   }
 
   /* ---------- Skills ---------- */
+  // Skills are listed with where they were used (evidence), not self-rated levels.
   const fillSkills = (id, grp) => {
     const box = $(id); if (!box) return;
     C.skills.filter(s => s.grp === grp).forEach(s => {
-      const lvl = Math.max(0, Math.min(100, +s.level || 0));
-      const word = lvl >= 70 ? "Confident" : lvl >= 40 ? "Comfortable" : "Learning";
-      const row = el("div", "skill"); const top = el("div", "skill-top"); top.append(el("span", null, s.name), el("span", null, word));
-      const bar = el("div", "bar"); bar.setAttribute("role", "meter"); bar.setAttribute("aria-valuenow", lvl); bar.setAttribute("aria-valuemin", 0); bar.setAttribute("aria-valuemax", 100); bar.setAttribute("aria-label", s.name);
-      const fill = el("i"); fill.dataset.level = lvl; bar.append(fill); row.append(top, bar); box.append(row);
+      const li = el("li"); li.append(el("span", "skill-name", s.name));
+      if (s.evidence) li.append(el("span", "skill-where", s.evidence));
+      box.append(li);
     });
   };
-  fillSkills("#skills-technical", "technical"); fillSkills("#skills-design", "design");
-  const tools = $("#tools"); if (tools) C.skills.filter(s => s.grp === "tool").forEach(s => tools.append(el("span", "tag", s.name)));
-  const bars = $$(".bar > i[data-level]");
-  if (bars.length) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.style.width = e.target.dataset.level + "%"; io.unobserve(e.target); } }), { threshold: .4 });
-    bars.forEach(b => io.observe(b));
-  }
+  fillSkills("#skills-technical", "technical"); fillSkills("#skills-design", "design"); fillSkills("#tools", "tool");
   const CERT_GROUPS = [
     ["certification", "Certifications", "badge-check"],
     ["award", "Honours & awards", "trophy"],

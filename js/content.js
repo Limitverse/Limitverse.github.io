@@ -160,214 +160,137 @@ window.DEFAULT_CONTENT = {
  ],
  "skills": [
   {
-   "name": "HTML & CSS",
+   "name": "PHP & Laravel",
    "grp": "technical",
-   "level": 85,
+   "evidence": "SmartEduGame back end",
+   "level": 0,
    "sort": 1
   },
   {
-   "name": "JavaScript",
+   "name": "GDScript & Godot Engine",
    "grp": "technical",
-   "level": 70,
+   "evidence": "SmartEduGame checkers and Cat Conquest games",
+   "level": 0,
    "sort": 2
   },
   {
-   "name": "PHP & Laravel",
+   "name": "HTML, CSS & JavaScript",
    "grp": "technical",
-   "level": 70,
+   "evidence": "This portfolio, built without a framework",
+   "level": 0,
    "sort": 3
   },
   {
    "name": "SQL (MySQL, SQL Server)",
    "grp": "technical",
-   "level": 70,
+   "evidence": "SmartEduGame database; AutoCount integration at Inspur Tech",
+   "level": 0,
    "sort": 4
   },
   {
-   "name": "GDScript (Godot)",
+   "name": "Bootstrap",
    "grp": "technical",
-   "level": 70,
+   "evidence": "SmartEduGame front end",
+   "level": 0,
    "sort": 5
   },
   {
    "name": "Java",
    "grp": "technical",
-   "level": 60,
+   "evidence": "Diploma and degree coursework",
+   "level": 0,
    "sort": 6
   },
   {
    "name": "Python",
    "grp": "technical",
-   "level": 55,
+   "evidence": "Diploma coursework; AWS LLM League 2024",
+   "level": 0,
    "sort": 7
   },
   {
    "name": "C# & .NET",
    "grp": "technical",
-   "level": 50,
-   "sort": 8
-  },
-  {
-   "name": "Teamwork",
-   "grp": "design",
-   "level": 85,
-   "sort": 1
-  },
-  {
-   "name": "Leadership",
-   "grp": "design",
-   "level": 80,
-   "sort": 2
-  },
-  {
-   "name": "Critical Thinking",
-   "grp": "design",
-   "level": 75,
-   "sort": 3
-  },
-  {
-   "name": "UI/UX Design (Figma)",
-   "grp": "design",
-   "level": 70,
-   "sort": 4
-  },
-  {
-   "name": "Photo & Video Editing",
-   "grp": "design",
-   "level": 70,
-   "sort": 5
-  },
-  {
-   "name": "Data Viz (Power BI)",
-   "grp": "design",
-   "level": 60,
-   "sort": 6
-  },
-  {
-   "name": "VS Code",
-   "grp": "tool",
-   "level": 0,
-   "sort": 1
-  },
-  {
-   "name": "Visual Studio",
-   "grp": "tool",
-   "level": 0,
-   "sort": 2
-  },
-  {
-   "name": "Godot Engine",
-   "grp": "tool",
-   "level": 0,
-   "sort": 3
-  },
-  {
-   "name": "Laragon / XAMPP",
-   "grp": "tool",
-   "level": 0,
-   "sort": 4
-  },
-  {
-   "name": "MySQL",
-   "grp": "tool",
-   "level": 0,
-   "sort": 5
-  },
-  {
-   "name": "Microsoft SQL Server",
-   "grp": "tool",
-   "level": 0,
-   "sort": 6
-  },
-  {
-   "name": "Bootstrap",
-   "grp": "tool",
-   "level": 0,
-   "sort": 7
-  },
-  {
-   "name": "Vue",
-   "grp": "tool",
+   "evidence": "Diploma coursework",
    "level": 0,
    "sort": 8
   },
   {
-   "name": "WordPress",
-   "grp": "tool",
+   "name": "Figma",
+   "grp": "design",
+   "evidence": "UI mock-ups and wireframes",
    "level": 0,
-   "sort": 9
+   "sort": 1
   },
   {
-   "name": "Android Studio",
-   "grp": "tool",
+   "name": "Adobe Photoshop",
+   "grp": "design",
+   "evidence": "Graphics and posters",
    "level": 0,
-   "sort": 10
+   "sort": 2
   },
   {
-   "name": "NetBeans",
-   "grp": "tool",
+   "name": "Adobe Premiere Pro",
+   "grp": "design",
+   "evidence": "Video editing; Hackathon 2023 TikTok challenge (Silver)",
    "level": 0,
-   "sort": 11
+   "sort": 3
   },
   {
-   "name": "C++",
-   "grp": "tool",
+   "name": "Power BI",
+   "grp": "design",
+   "evidence": "Dashboards for UTeM coursework",
    "level": 0,
-   "sort": 12
-  },
-  {
-   "name": "Visual Basic",
-   "grp": "tool",
-   "level": 0,
-   "sort": 13
+   "sort": 4
   },
   {
    "name": "Git & GitHub",
    "grp": "tool",
+   "evidence": "Version control for this portfolio",
    "level": 0,
-   "sort": 14
+   "sort": 1
   },
   {
-   "name": "Supabase",
+   "name": "Supabase (PostgreSQL)",
    "grp": "tool",
+   "evidence": "This portfolio's database, login and admin panel",
    "level": 0,
-   "sort": 15
+   "sort": 2
   },
   {
-   "name": "Figma",
+   "name": "Vercel",
    "grp": "tool",
+   "evidence": "Hosting this portfolio",
    "level": 0,
-   "sort": 16
+   "sort": 3
   },
   {
-   "name": "Power BI",
+   "name": "cPanel hosting",
    "grp": "tool",
+   "evidence": "Deploying SmartEduGame with HTTPS",
    "level": 0,
-   "sort": 17
+   "sort": 4
   },
   {
-   "name": "Adobe Photoshop",
+   "name": "OWASP ZAP",
    "grp": "tool",
+   "evidence": "Penetration testing SmartEduGame",
    "level": 0,
-   "sort": 18
+   "sort": 5
   },
   {
-   "name": "Adobe Premiere Pro",
+   "name": "AWS SageMaker",
    "grp": "tool",
+   "evidence": "Fine-tuning Llama 3 in the LLM League 2024",
    "level": 0,
-   "sort": 19
+   "sort": 6
   },
   {
    "name": "Linux / WSL",
    "grp": "tool",
+   "evidence": "Everyday development environment",
    "level": 0,
-   "sort": 20
-  },
-  {
-   "name": "Microsoft Office",
-   "grp": "tool",
-   "level": 0,
-   "sort": 21
+   "sort": 7
   }
  ],
  "certificates": [

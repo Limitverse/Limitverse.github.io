@@ -50,9 +50,9 @@
       { k: "tags", label: "Highlights (badges)", t: "list", hint: "One per line, e.g. CGPA: 3.75" },
       { k: "points", label: "Details (bullet points)", t: "list", hint: "One per line" },
     ]},
-    skills: { label: "Skills & tools", icon: "wand-sparkles", sub: "Skill bars and tool tags on the Skills page.", title: r => r.name, meta: r => r.grp === "tool" ? "Tool" : `${r.grp} · ${r.level}%`, fields: [
+    skills: { label: "Skills & tools", icon: "wand-sparkles", sub: "Skills page. technical = Languages & frameworks, design = Design & media, tool = Platforms & tools.", title: r => r.name, meta: r => [r.grp, r.evidence].filter(Boolean).join(" · "), fields: [
       { k: "name", label: "Name", req: true }, { k: "grp", label: "Group", t: "select", opts: ["technical", "design", "tool"] },
-      { k: "level", label: "Level (0–100)", t: "number", min: 0, max: 100, hint: "Ignored for tools" },
+      { k: "evidence", label: "Where you used it", hint: "e.g. SmartEduGame back end. Evidence beats self-ratings." },
     ]},
     certificates: { label: "Certificates & awards", icon: "award", sub: "Shown on the Skills page, grouped by type.", title: r => r.title, meta: r => [r.category, r.issuer, r.year].filter(Boolean).join(" · "), fields: [
       { k: "title", label: "Title", req: true }, { k: "category", label: "Type", t: "select", opts: ["certification", "award", "competition"] },
