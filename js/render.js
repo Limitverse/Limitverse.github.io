@@ -8,7 +8,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null && text !== "") n.textContent = text; return n; };
   const ico = (name) => { const i = document.createElement("i"); i.setAttribute("data-lucide", name || "sparkles"); i.setAttribute("aria-hidden", "true"); return i; };
-  const safeUrl = (u) => (typeof u === "string" && /^https:\/\//i.test(u.trim()) ? u.trim() : "");
+  // Only https links, or files shipped with the site under assets/ (no "..", no other schemes)
+  const safeUrl = (u) => (typeof u === "string" && (/^https:\/\//i.test(u.trim()) || /^assets\/[\w\-\/]+\.[a-z0-9]+$/i.test(u.trim())) ? u.trim() : "");
   const motionOff = () => document.documentElement.dataset.motion === "off";
 
   document.body.classList.add("loading");
@@ -210,16 +211,31 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.style.width = e.target.dataset.level + "%"; io.unobserve(e.target); } }), { threshold: .4 });
     bars.forEach(b => io.observe(b));
   }
+  const CERT_GROUPS = [
+    ["certification", "Certifications", "badge-check"],
+    ["award", "Honours & awards", "trophy"],
+    ["competition", "Competitions", "swords"],
+  ];
   const certs = $("#certs");
-  if (certs) C.certificates.forEach(c => {
-    const card = el("button", "card hoverable cert reveal"); card.type = "button"; card.setAttribute("aria-haspopup", "dialog");
-    const seal = el("div", "seal"); seal.append(ico(c.icon));
-    card.append(seal, el("h3", null, c.title), el("p", "muted", [c.issuer, c.year].filter(Boolean).join(" · ")));
-    certs.append(card);
-    card.addEventListener("click", () => {
-      const u = safeUrl(c.image_url);
-      const view = u ? media(u, c.title, c.icon, "cert-view") : el("p", "muted", "The certificate image hasn't been uploaded yet.");
-      openModal([Object.assign(el("h2", null, c.title), { id: "modal-title" }), el("p", "muted", [c.issuer, c.year].filter(Boolean).join(" · ")), view], card);
+  if (certs) CERT_GROUPS.forEach(([key, label, icon]) => {
+    const items = C.certificates.filter(c => (c.category || "certification") === key);
+    if (!items.length) return;
+    const head = el("h3", "h-ico cert-group reveal"); head.append(ico(icon), document.createTextNode(" " + label));
+    const grid = el("div", "grid grid-3");
+    certs.append(head, grid);
+    items.forEach(c => {
+      const card = el("button", "card hoverable cert reveal"); card.type = "button"; card.setAttribute("aria-haspopup", "dialog");
+      const seal = el("div", "seal"); seal.append(ico(c.icon));
+      card.append(seal, el("h3", null, c.title), el("p", "muted", [c.issuer, c.year].filter(Boolean).join(" · ")));
+      grid.append(card);
+      card.addEventListener("click", () => {
+        const u = safeUrl(c.image_url);
+        const view = u ? media(u, c.title, c.icon, "cert-view") : el("p", "muted", "The certificate image hasn't been uploaded yet.");
+        const body = [Object.assign(el("h2", null, c.title), { id: "modal-title" }), el("p", "muted", [c.issuer, c.year].filter(Boolean).join(" · "))];
+        if (c.description) body.push(el("p", null, c.description));
+        body.push(view);
+        openModal(body, card);
+      });
     });
   });
 

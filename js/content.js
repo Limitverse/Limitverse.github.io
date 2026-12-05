@@ -326,55 +326,107 @@ window.DEFAULT_CONTENT = {
   }
  ],
  "certificates": [
-  {
-   "title": "Certificate Title",
-   "issuer": "Issuer",
-   "year": "Year",
-   "icon": "scroll-text",
-   "image_url": "",
-   "sort": 1
-  },
-  {
-   "title": "Certificate Title",
-   "issuer": "Issuer",
-   "year": "Year",
-   "icon": "award",
-   "image_url": "",
-   "sort": 2
-  },
-  {
-   "title": "Certificate Title",
-   "issuer": "Issuer",
-   "year": "Year",
-   "icon": "medal",
-   "image_url": "",
-   "sort": 3
-  },
-  {
-   "title": "Certificate Title",
-   "issuer": "Issuer",
-   "year": "Year",
-   "icon": "badge-check",
-   "image_url": "",
-   "sort": 4
-  },
-  {
-   "title": "Certificate Title",
-   "issuer": "Issuer",
-   "year": "Year",
-   "icon": "trophy",
-   "image_url": "",
-   "sort": 5
-  },
-  {
-   "title": "Certificate Title",
-   "issuer": "Issuer",
-   "year": "Year",
-   "icon": "scroll-text",
-   "image_url": "",
-   "sort": 6
-  }
- ],
+ {
+  "title": "CompTIA Security+ ce",
+  "category": "certification",
+  "issuer": "CompTIA",
+  "year": "2024",
+  "icon": "shield-check",
+  "image_url": "assets/certs/comptia-security-plus.jpg",
+  "description": "Globally recognised cybersecurity certification covering threats, architecture, operations and incident response. Certified 29 February 2024, valid to February 2027.",
+  "sort": 1
+ },
+ {
+  "title": "AWS Flash: Introduction to Responsible AI",
+  "category": "certification",
+  "issuer": "AWS Training and Certification",
+  "year": "2024",
+  "icon": "brain-circuit",
+  "image_url": "assets/certs/aws-responsible-ai.jpg",
+  "description": "Completed 26 November 2024. Fairness, transparency and safe use of AI systems.",
+  "sort": 2
+ },
+ {
+  "title": "5G Pioneers Programme",
+  "category": "certification",
+  "issuer": "Ericsson Educate · MY5G",
+  "year": "2024",
+  "icon": "radio-tower",
+  "image_url": "assets/certs/ericsson-5g-pioneers.png",
+  "description": "Completed Modules 01 to 03 of the MY5G Ericsson Malaysia Pioneers Programme, which builds telecom and emerging-technology skills for graduates.",
+  "sort": 3
+ },
+ {
+  "title": "Gold Medal, Virtual Innovation Competition 2025",
+  "category": "award",
+  "issuer": "Digit360 & UiTM Kelantan",
+  "year": "2025",
+  "icon": "trophy",
+  "image_url": "assets/certs/vic-2025-gold.jpg",
+  "description": "International competition, Tertiary (Science and Technology) category. Awarded to our team for PolyCC SmartEduGame.",
+  "sort": 4
+ },
+ {
+  "title": "Silver Medal, IRISE 2025",
+  "category": "award",
+  "issuer": "Digit360 & UiTM Kelantan",
+  "year": "2025",
+  "icon": "medal",
+  "image_url": "assets/certs/irise-2025-silver.jpg",
+  "description": "International Research and Information Science Expo 2025, Tertiary (Science and Technology) online category, for PolyCC SmartEduGame.",
+  "sort": 5
+ },
+ {
+  "title": "GreeNEXT Award",
+  "category": "award",
+  "issuer": "Malaysia Global Sustainability Awards · SustNET",
+  "year": "2025",
+  "icon": "leaf",
+  "image_url": "assets/certs/greenext-award.jpg",
+  "description": "Recognised for PolyCC Smart EduGames' contribution to sustainability education. The project scored 91% on the P5 Sustainability Scorecard.",
+  "sort": 6
+ },
+ {
+  "title": "Silver Medal, Video Creative Content TikTok Challenge",
+  "category": "award",
+  "issuer": "Hackathon 2023 · Politeknik Sultan Idris Shah",
+  "year": "2023",
+  "icon": "clapperboard",
+  "image_url": "assets/certs/hackathon-2023-silver.jpg",
+  "description": "Programme Hackathon 2023: Designing Your Future with Extraordinaire, 28 November 2023.",
+  "sort": 7
+ },
+ {
+  "title": "WorldSkills Malaysia Belia 2024",
+  "category": "competition",
+  "issuer": "Department of Skills Development (JPK)",
+  "year": "2024",
+  "icon": "code-xml",
+  "image_url": "assets/certs/worldskills-2024.jpg",
+  "description": "Pre-qualifying round in IT Software Solutions for Business, held at UTeM on 14 to 15 May 2024.",
+  "sort": 8
+ },
+ {
+  "title": "PPKomp 2024 Programming Competition",
+  "category": "competition",
+  "issuer": "IIUM Kulliyyah of ICT & Fatihah Education Consultants",
+  "year": "2024",
+  "icon": "terminal",
+  "image_url": "assets/certs/ppkomp-2024.jpg",
+  "description": "Competed in the Tengah category on 11 May 2024.",
+  "sort": 9
+ },
+ {
+  "title": "PolyCC Large Language Model League 2024",
+  "category": "competition",
+  "issuer": "AWS Malaysia",
+  "year": "2024",
+  "icon": "bot",
+  "image_url": "assets/certs/aws-llm-league.jpg",
+  "description": "Took part in the LLM League, 13 August to 3 September 2024.",
+  "sort": 10
+ }
+],
  "hobbies": [
   {
    "title": "Music",

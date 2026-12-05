@@ -54,7 +54,9 @@ create table if not exists public.skills (
 create table if not exists public.certificates (
   id bigint generated always as identity primary key,
   title text not null, issuer text default '', year text default '',
-  icon text default 'award', image_url text default '', sort int default 0
+  icon text default 'award', image_url text default '', sort int default 0,
+  category text not null default 'certification' check (category in ('certification','award','competition')),
+  description text default ''
 );
 create table if not exists public.hobbies (
   id bigint generated always as identity primary key,

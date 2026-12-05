@@ -54,8 +54,9 @@
       { k: "name", label: "Name", req: true }, { k: "grp", label: "Group", t: "select", opts: ["technical", "design", "tool"] },
       { k: "level", label: "Level (0–100)", t: "number", min: 0, max: 100, hint: "Ignored for tools" },
     ]},
-    certificates: { label: "Certificates", icon: "award", sub: "Shown on the Skills page.", title: r => r.title, meta: r => [r.issuer, r.year].filter(Boolean).join(" · "), fields: [
-      { k: "title", label: "Certificate title", req: true }, { k: "issuer", label: "Issuer" }, { k: "year", label: "Year" },
+    certificates: { label: "Certificates & awards", icon: "award", sub: "Shown on the Skills page, grouped by type.", title: r => r.title, meta: r => [r.category, r.issuer, r.year].filter(Boolean).join(" · "), fields: [
+      { k: "title", label: "Title", req: true }, { k: "category", label: "Type", t: "select", opts: ["certification", "award", "competition"] },
+      { k: "issuer", label: "Issuer" }, { k: "year", label: "Year" }, { k: "description", label: "Details (shown when opened)", t: "textarea" },
       { k: "image_url", label: "Certificate image", t: "file", accept: "image/*" }, { k: "icon", label: "Seal icon", t: "icon" },
     ]},
     qualities: { label: "Personal qualities", icon: "sprout", sub: "Flip cards on the About page.", title: r => r.title, meta: r => r.example, fields: [
@@ -239,7 +240,7 @@
       if (f.t === "list") out[f.k] = v.split("\n").map(s => s.trim()).filter(Boolean);
       else if (f.t === "number") out[f.k] = v === "" ? 0 : Math.max(f.min ?? -1e9, Math.min(f.max ?? 1e9, Math.round(+v)));
       else out[f.k] = v.trim();
-      if ((f.t === "url" || f.t === "file") && out[f.k] && !/^https:\/\//i.test(out[f.k])) throw new Error(`${f.label} must start with https://`);
+      if ((f.t === "url" || f.t === "file") && out[f.k] && !/^https:\/\//i.test(out[f.k]) && !/^assets\/[\w\-\/]+\.[a-z0-9]+$/i.test(out[f.k])) throw new Error(`${f.label} must start with https:// (or be a site file under assets/)`);
       if (f.req && !out[f.k]) throw new Error(`${f.label} is required`);
     }
     return out;

@@ -486,3 +486,8 @@ main { animation: pageIn .6s var(--ease) both; }
 /* content fades in once data has loaded */
 body.loading main { opacity: 0; }
 main { transition: opacity .35s; }
+
+/* Certificate groups (Skills page) */
+.cert-group { margin: 34px 0 14px; color: var(--gold, currentColor); font-family: "Cormorant Garamond", serif; font-size: 1.5rem; }
+.cert-group:first-child { margin-top: 0; }
+.cert-view + p, .modal-body > p + .cert-view { margin-top: 12px; }
