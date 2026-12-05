@@ -145,7 +145,7 @@ window.DEFAULT_CONTENT = {
    "role": "Designer & developer",
    "team": "Solo",
    "summary": "This site: a hand-built, game-menu inspired portfolio with a secure admin panel to manage every section.",
-   "detail": "Hand-built multi-page site with no framework. Content lives in a Supabase Postgres database protected by row-level security, so visitors can only read and only I can edit through the admin panel. It includes a light and dark theme, accessible keyboard navigation, and reduced motion for visitors who ask for it. It is hosted on Vercel with security headers.",
+   "detail": "Hand-built multi-page site with no framework, in an original game-menu style. Content lives in a Supabase Postgres database protected by row-level security, so visitors can only read and only I can edit through the admin panel. It has accessible keyboard navigation and reduced motion for visitors who ask for it, and is hosted on Vercel with security headers.",
    "tools": [
     "HTML",
     "CSS",
@@ -153,7 +153,7 @@ window.DEFAULT_CONTENT = {
     "Supabase",
     "Vercel"
    ],
-   "image_url": "assets/projects/portfolio.jpg",
+   "image_url": "assets/projects/portfolio-v2.jpg",
    "link_url": "https://github.com/Limitverse/Limitverse.github.io",
    "sort": 3
   }
