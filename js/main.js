@@ -45,7 +45,6 @@
         ${PAGES.map((p, i) => `<li><a href="${p.href}" ${i === current ? 'aria-current="page"' : ""}>${icon(p.icon)}${p.label}</a></li>`).join("")}
       </ul>
       <div class="nav-tools">
-        <button class="icon-btn" id="theme-btn" type="button"></button>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"></button>
       </div>
     </nav>`;
@@ -110,20 +109,6 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
   };
 
-  /* ---------- Theme toggle ---------- */
-  const themeBtn = document.getElementById("theme-btn");
-  const paintTheme = () => {
-    const light = root.dataset.theme === "light";
-    themeBtn.innerHTML = icon(light ? "moon" : "sun"); paintIcons(themeBtn);
-    themeBtn.setAttribute("aria-label", light ? "Switch to Midnight (dark) mode" : "Switch to Daybreak (light) mode");
-    themeBtn.title = themeBtn.getAttribute("aria-label");
-  };
-  themeBtn.onclick = () => {
-    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-    store.set("theme", root.dataset.theme); paintTheme();
-    toast(root.dataset.theme === "light" ? "Daybreak mode" : "Midnight mode");
-  };
-
   /* ---------- Mobile menu ---------- */
   const menuBtn = document.getElementById("menu-btn");
   const links = document.getElementById("nav-links");
@@ -136,7 +121,7 @@
   menuBtn.onclick = () => setMenu(!links.classList.contains("open"));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-  paintIcons(); paintTheme(); setMenu(false);
+  paintIcons(); setMenu(false);
 
   /* ---------- Smooth page transitions ---------- */
   document.addEventListener("click", e => {
