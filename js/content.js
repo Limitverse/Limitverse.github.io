@@ -144,7 +144,7 @@ window.DEFAULT_CONTENT = {
    "year": "2026",
    "role": "Designer & developer",
    "team": "Solo",
-   "summary": "This site: a fairy-tale themed portfolio with a secure admin panel to manage every section.",
+   "summary": "This site: a hand-built, game-menu inspired portfolio with a secure admin panel to manage every section.",
    "detail": "Hand-built multi-page site with no framework. Content lives in a Supabase Postgres database protected by row-level security, so visitors can only read and only I can edit through the admin panel. It includes a light and dark theme, accessible keyboard navigation, and reduced motion for visitors who ask for it. It is hosted on Vercel with security headers.",
    "tools": [
     "HTML",
