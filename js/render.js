@@ -115,8 +115,9 @@
   const timeline = $("#timeline");
   if (timeline) {
     C.education.forEach((e, idx) => {
-      const item = el("article", "t-item card reveal" + (idx === 0 ? " open" : ""));
-      const head = el("button", "t-head"); head.type = "button"; head.setAttribute("aria-expanded", idx === 0);
+      const openAll = "still" in document.documentElement.dataset;
+      const item = el("article", "t-item card reveal" + (idx === 0 || openAll ? " open" : ""));
+      const head = el("button", "t-head"); head.type = "button"; head.setAttribute("aria-expanded", idx === 0 || openAll);
       const txt = el("div"); txt.append(el("div", "when", e.period), el("h3", null, e.title), el("div", "muted", e.institution));
       const chev = el("span", "chev"); chev.append(ico("chevron-down")); head.append(txt, chev);
       const body = el("div", "t-body"); const wrap = el("div");

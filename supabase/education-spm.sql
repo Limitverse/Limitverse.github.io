@@ -1,0 +1,1 @@
+insert into public.education (period, title, institution, tags, points, sort) values (U&'2017 \2013 2021', 'Sijil Pelajaran Malaysia (SPM)', 'SMK Taman Daya 2, Johor Bahru', array['Science stream']::text[], '{}'::text[], 3);

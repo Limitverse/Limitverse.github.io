@@ -92,6 +92,16 @@ window.DEFAULT_CONTENT = {
     "Project awards: Gold at VIC 2025, Silver at IRISE 2025, GreeNEXT Award, Silver at PIEx V16"
    ],
    "sort": 2
+  },
+  {
+   "period": "2017 – 2021",
+   "title": "Sijil Pelajaran Malaysia (SPM)",
+   "institution": "SMK Taman Daya 2, Johor Bahru",
+   "tags": [
+    "Science stream"
+   ],
+   "points": [],
+   "sort": 3
   }
  ],
  "projects": [
