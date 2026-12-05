@@ -59,23 +59,9 @@
   };
 
   /* ---------- Home ---------- */
-  const typed = $("#typed");
-  if (typed) {
-    const words = (P.roles && P.roles.length ? P.roles : ["Student"]);
-    const out = el("span"); const caret = el("span", "caret"); typed.append(out, caret);
-    let w = 0, i = 0, del = false;
-    const loop = () => {
-      const word = words[w];
-      if (motionOff()) { out.textContent = word; return setTimeout(loop, 800); }
-      out.textContent = word.slice(0, i);
-      if (!del && i < word.length) i++;
-      else if (!del) { del = true; return setTimeout(loop, 1600); }
-      else if (i > 0) i--;
-      else { del = false; w = (w + 1) % words.length; }
-      setTimeout(loop, del ? 40 : 85);
-    };
-    loop();
-  }
+  // Roles shown as one static line (no typewriter effect)
+  const roles = $("#roles");
+  if (roles) (P.roles || []).forEach((r, i) => { if (i) roles.append(el("span", "sep", " · ")); roles.append(el("span", null, r)); });
   const portrait = $("#portrait");
   if (portrait) {
     const u = safeUrl(P.photo_url);
