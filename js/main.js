@@ -199,7 +199,7 @@
   }, { threshold: .5 });
   UI.observe = (scope = document) => {
     scope.querySelectorAll(".reveal:not(.in)").forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 80}ms`; io.observe(el); });
-    scope.querySelectorAll("[data-count]").forEach(el => countIO.observe(el));
+    if (root.dataset.motion !== "off") scope.querySelectorAll("[data-count]").forEach(el => countIO.observe(el));
   };
   UI.observe();
 })();

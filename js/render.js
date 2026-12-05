@@ -71,7 +71,7 @@
   if (stats) {
     const cat = k => (C.certificates || []).filter(c => (c.category || "certification") === k).length;
     [[C.projects.length, "Projects"], [cat("certification"), "Certifications"], [cat("award"), "Awards"], [cat("competition"), "Competitions"]]
-      .forEach(([n, label]) => { const s = el("div", "stat"); const num = el("div", "n", "0"); num.dataset.count = n; s.append(num, el("span", "muted", label)); stats.append(s); });
+      .forEach(([n, label]) => { const s = el("div", "stat"); const num = el("div", "n", String(n)); num.dataset.count = n; s.append(num, el("span", "muted", label)); stats.append(s); });
   }
 
   /* ---------- About ---------- */
