@@ -635,10 +635,11 @@ main > header.page-head .lead { color: #2b3550; }
 .portrait-wrap { aspect-ratio: 4 / 5; }
 .portrait-ring { inset: 16px -16px -16px 16px; border: 0; border-radius: 0; opacity: 1; background: var(--accent-2); clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); }
 .portrait { border-radius: 0; border: 0; clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); background: #fff; }
-.portrait img, .about-photo img { filter: grayscale(1) contrast(1.3) brightness(1.15); }
-.portrait::after, .about-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(120, 190, 255, .35) 20%, rgba(47, 107, 255, .75)); mix-blend-mode: multiply; pointer-events: none; }
-.about-photo { position: relative; box-shadow: 16px 16px 0 var(--accent-2); }
-.portrait-tag { position: absolute; right: -6px; bottom: 26px; background: var(--ink); color: var(--hot); font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; padding: 2px 18px; transform: rotate(-6deg); box-shadow: -8px 0 0 var(--hot); }
+/* Cut-out photo (no backdrop) in a blue duotone, standing in front of a slanted panel */
+.portrait { background: transparent; clip-path: none; overflow: visible; display: block; }
+.portrait img, .about-photo img { object-fit: contain; object-position: center bottom; filter: grayscale(1) sepia(1) hue-rotate(185deg) saturate(1.8) contrast(1.15) brightness(1.05); }
+.portrait-ring { inset: 22% 4% 0 8%; }
+.about-photo { position: relative; background: linear-gradient(transparent 22%, var(--accent-2) 22%); }
 
 /* Guide prompt (bottom-right, like an in-game hint) */
 .guide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 26px; }

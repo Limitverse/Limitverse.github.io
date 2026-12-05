@@ -19,7 +19,7 @@ window.DEFAULT_CONTENT = {
   "email": "irfanafhm@gmail.com",
   "linkedin_url": "https://www.linkedin.com/in/irfan-afham-206b82301/",
   "github_user": "Limitverse",
-  "photo_url": "assets/photos/portrait-v2.jpg",
+  "photo_url": "assets/photos/portrait-cutout.png",
   "resume_url": "assets/docs/Irfan_Afham_Resume.pdf",
   "song_title": "My Heart, My Instrument",
   "song_desc": "A song I'm producing. This is a work-in-progress cut. Press play whenever you're ready; it never starts on its own.",
