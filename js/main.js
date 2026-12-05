@@ -20,16 +20,18 @@
   /* ---------- Site map (single source of truth for navigation) ---------- */
   const PAGES = [
     { href: "index.html",     label: "Home",    icon: "house",          chapter: "Prologue" },
-    { href: "about.html",     label: "About",   icon: "flower-2",       chapter: "Chapter I" },
+    { href: "about.html",     label: "About",   icon: "user-round",     chapter: "Chapter I" },
     { href: "education.html", label: "Journey", icon: "graduation-cap", chapter: "Chapter II" },
     { href: "projects.html",  label: "Works",   icon: "folder-open",    chapter: "Chapter III" },
-    { href: "skills.html",    label: "Skills",  icon: "wand-sparkles",  chapter: "Chapter IV" },
+    { href: "skills.html",    label: "Skills",  icon: "shield-check",   chapter: "Chapter IV" },
     { href: "beyond.html",    label: "Beyond",  icon: "music",          chapter: "Chapter V" },
     { href: "contact.html",   label: "Contact", icon: "mail",           chapter: "Epilogue" },
   ];
   const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const here = file.endsWith(".html") ? file : (file ? file + ".html" : "index.html"); // Vercel clean URLs
   const current = PAGES.findIndex(p => p.href === here);
+  const band = document.querySelector("main > header.page-head");
+  if (band && current >= 0) band.dataset.num = String(current).padStart(2, "0");
 
 
   /* ---------- Header ---------- */
@@ -38,7 +40,7 @@
   header.innerHTML = `
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="container nav" aria-label="Main">
-      <a class="brand" href="index.html" aria-label="Home"><span class="brand-mark">${icon("sparkle")}</span><span data-bind="short_name">Irfan Afham</span></a>
+      <a class="brand" href="index.html" aria-label="Home"><span class="brand-mark">${icon("moon")}</span><span data-bind="short_name">Irfan Afham</span></a>
       <ul class="nav-links" id="nav-links">
         ${PAGES.map((p, i) => `<li><a href="${p.href}" ${i === current ? 'aria-current="page"' : ""}>${icon(p.icon)}${p.label}</a></li>`).join("")}
       </ul>
@@ -60,7 +62,7 @@
     const pct = (current / (PAGES.length - 1)) * 100;
     trailSlot.className = "trail";
     trailSlot.innerHTML = `
-      <p class="trail-title">Your place in the story</p>
+      <p class="trail-title"><small>Guide</small>Where do you want to go next?</p>
       <div class="trail-track">
       <span class="trail-line" aria-hidden="true"><span class="trail-fill" data-fill="${pct}"></span></span>
       <ol class="trail-steps">
@@ -113,13 +115,13 @@
   const paintTheme = () => {
     const light = root.dataset.theme === "light";
     themeBtn.innerHTML = icon(light ? "moon" : "sun"); paintIcons(themeBtn);
-    themeBtn.setAttribute("aria-label", light ? "Switch to Twilight (dark) mode" : "Switch to Dawn (light) mode");
+    themeBtn.setAttribute("aria-label", light ? "Switch to Midnight (dark) mode" : "Switch to Daybreak (light) mode");
     themeBtn.title = themeBtn.getAttribute("aria-label");
   };
   themeBtn.onclick = () => {
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
     store.set("theme", root.dataset.theme); paintTheme();
-    toast(root.dataset.theme === "light" ? "Dawn mode" : "Twilight mode");
+    toast(root.dataset.theme === "light" ? "Daybreak mode" : "Midnight mode");
   };
 
   /* ---------- Mobile menu ---------- */
@@ -174,8 +176,8 @@
         if (d.x < -10) d.x = W + 10; if (d.x > W + 10) d.x = -10;
         const a = .35 + Math.sin(d.t) * .35;
         ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = light ? `rgba(150,110,220,${a})` : `rgba(255,240,200,${a})`;
-        ctx.shadowBlur = 8 * devicePixelRatio; ctx.shadowColor = light ? "rgba(180,140,255,.8)" : "rgba(232,200,114,.9)";
+        ctx.fillStyle = light ? `rgba(0,87,217,${a * .6})` : `rgba(170,235,255,${a})`;
+        ctx.shadowBlur = 6 * devicePixelRatio; ctx.shadowColor = light ? "rgba(0,87,217,.4)" : "rgba(63,208,255,.8)";
         ctx.fill();
       }
     } else if (root.dataset.motion === "off") ctx.clearRect(0, 0, W, H);
