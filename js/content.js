@@ -2,21 +2,21 @@
 window.DEFAULT_CONTENT = {
  "profile": {
   "id": 1,
-  "name": "Hamnii",
+  "name": "Irfan Afham Bin Zanodin",
   "roles": [
-   "IT Student at UTeM",
-   "Aspiring Developer",
-   "UI / UX Enthusiast",
-   "Curious Problem Solver"
+   "Computer Science Student at UTeM",
+   "Software Developer in the Making",
+   "Game Developer (Godot)",
+   "CompTIA Security+ Certified"
   ],
   "intro": "Welcome to my enchanted atlas: a collection of my studies, projects and the little things that make me who I am. Wander through each chapter to discover my journey.",
-  "bio_lead": "I'm a [Year] student taking [Programme name] at Universiti Teknikal Malaysia Melaka (UTeM). Before UTeM, I completed my Diploma in [Course] at [Institution].",
+  "bio_lead": "I'm a second-year Computer Science (Software Development) student at Universiti Teknikal Malaysia Melaka (UTeM). Before UTeM, I completed a Diploma in Information Technology (Digital Technology) at Politeknik Mersing Johor with a CGPA of 3.76.",
   "bio_body": "Write 2–3 sentences about what you enjoy building, what kind of problems you like to solve, and what you're looking for. Keep it warm and honest: this is where recruiters decide if they want to keep reading.",
   "location": "[City], Malaysia",
-  "programme": "[Programme], UTeM · Expected graduation [Year]",
+  "programme": "Bachelor of Computer Science (Software Development) with Honours, UTeM · Year 2",
   "languages": "Bahasa Melayu · English",
   "availability": "Open to internship in [field] from [Month Year]",
-  "email": "your.email@example.com",
+  "email": "irfanafhm@gmail.com",
   "linkedin_url": "https://www.linkedin.com/",
   "github_user": "Limitverse",
   "photo_url": "",
@@ -29,13 +29,13 @@ window.DEFAULT_CONTENT = {
   {
    "title": "Curious",
    "icon": "compass",
-   "example": "I learn new tools on my own. Example: [how you taught yourself something for a project].",
+   "example": "I learned Godot Engine to build the games for my final year project, and taught myself Supabase and Vercel to build this portfolio.",
    "sort": 1
   },
   {
    "title": "Team Player",
    "icon": "handshake",
-   "example": "Example: [a group project where you coordinated or supported the team].",
+   "example": "In my final year project I kept our team of three on schedule, following up on tasks so we finished on time and went on to win four awards.",
    "sort": 2
   },
   {
@@ -65,154 +65,96 @@ window.DEFAULT_CONTENT = {
  ],
  "education": [
   {
-   "period": "[2024] – Present",
-   "title": "Bachelor of [Programme]",
+   "period": "Sep 2025 – Present",
+   "title": "Bachelor of Computer Science (Software Development) with Honours",
    "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
    "tags": [
-    "CGPA: [x.xx]",
+    "Year 2",
     "Faculty: FTMK"
    ],
    "points": [
-    "Relevant courses: Human-Computer Interaction, [Course], [Course]",
-    "Key project: [name] (see Works)",
-    "Activities / clubs: [e.g. committee member of …]"
+    "Relevant courses: Human-Computer Interaction and software development",
+    "Building this portfolio as a live, maintained e-portfolio (see Works)"
    ],
    "sort": 1
   },
   {
-   "period": "[2021] – [2024]",
-   "title": "Diploma in [Course]",
-   "institution": "[Institution name]",
+   "period": "Aug 2022 – May 2025",
+   "title": "Diploma in Information Technology (Digital Technology)",
+   "institution": "Politeknik Mersing Johor (PMJ)",
    "tags": [
-    "CGPA: [x.xx]",
-    "Dean's List ×[n]"
+    "CGPA: 3.76",
+    "GPA 4.00 in Semesters 5 & 6"
    ],
    "points": [
-    "Final year project: [title]",
-    "Industrial training at [company] (if any)",
-    "Achievements: [competition, award, role]"
+    "Final year project: PolyCC SmartEduGame, a game-based learning platform (see Works)",
+    "Industrial training at Inspur Tech Sdn. Bhd., Johor Bahru (Jan – May 2025)",
+    "Project awards: Gold at VIC 2025, Silver at IRISE 2025, GreeNEXT Award, Silver at PIEx V16"
    ],
    "sort": 2
-  },
-  {
-   "period": "[2016] – [2020]",
-   "title": "Sijil Pelajaran Malaysia (SPM)",
-   "institution": "[School name]",
-   "tags": [
-    "Result: [e.g. 5A]"
-   ],
-   "points": [
-    "Stream: [Science / ICT / …]",
-    "Co-curriculum: [club / sport / uniform body]"
-   ],
-   "sort": 3
   }
  ],
  "projects": [
   {
-   "title": "Project Title One",
+   "title": "PolyCC SmartEduGame (SMEGs)",
    "category": "web",
-   "icon": "globe",
+   "icon": "gamepad-2",
    "year": "2024",
-   "role": "Full-stack developer",
-   "team": "Group of 4",
-   "summary": "Short one-line description of what this project does and who it helps.",
-   "detail": "Describe the problem, what you built, and the result. Mention one challenge you solved.",
+   "role": "Game developer (Godot)",
+   "team": "Team of 3 · Final year project",
+   "summary": "A game-based learning platform where students play online checkers and must answer lecturer-validated questions to win moves and points.",
+   "detail": "Built for Politeknik METrO Johor Bahru as our diploma final year project. Students compete in online checkers and answer questions from their opponent's question bank, while lecturers validate questions and track performance through rankings and reports. I built the games in Godot Engine 4.3, the checkers game and the Cat Conquest mini-game, and helped coordinate tasks to keep the team on schedule. The platform runs on Laravel with OTP login, CSRF protection, rate limiting and OWASP ZAP penetration testing. It went on to win Gold at the Virtual Innovation Competition 2025, Silver at IRISE 2025 and PIEx V16, and the GreeNEXT sustainability award.",
    "tools": [
-    "HTML",
-    "CSS",
+    "Godot Engine 4.3",
+    "Laravel 10",
+    "PHP 8.3",
+    "MySQL",
+    "Bootstrap 5",
     "JavaScript",
-    "PHP",
-    "MySQL"
+    "OWASP ZAP"
    ],
-   "image_url": "",
+   "image_url": "assets/projects/smartedugame.jpg",
    "link_url": "",
    "sort": 1
   },
   {
-   "title": "Project Title Two",
-   "category": "mobile",
-   "icon": "smartphone",
-   "year": "2024",
-   "role": "UI designer & developer",
-   "team": "Solo",
-   "summary": "Short one-line description of a mobile app project.",
-   "detail": "Explain the app's main features and what you learned.",
+   "title": "AutoCount and Web System Integration",
+   "category": "data",
+   "icon": "database",
+   "year": "2025",
+   "role": "Industrial trainee",
+   "team": "IT department, Inspur Tech Sdn. Bhd.",
+   "summary": "Connected the AutoCount accounting database to the company's web system so sales and delivery orders could be entered once, online.",
+   "detail": "During my 20-week industrial training I linked the AutoCount database with a Microsoft SQL Server instance through SSMS, then configured network access and firewall rules so the company server could reach it. I then implemented and tested direct insertion of Sales Orders and Delivery Orders from the web system, including image uploads for delivery orders, and confirmed the transactions appeared correctly in AutoCount. This replaced manual PDF imports with a streamlined web workflow. I also helped upgrade the technicians' website and supported general IT maintenance.",
    "tools": [
-    "Flutter",
-    "Firebase"
+    "SQL Server",
+    "SSMS",
+    "AutoCount",
+    "Networking & firewall"
    ],
    "image_url": "",
    "link_url": "",
    "sort": 2
   },
   {
-   "title": "Project Title Three",
-   "category": "design",
-   "icon": "pen-tool",
-   "year": "2023",
-   "role": "UI/UX designer",
-   "team": "Group of 3",
-   "summary": "Short one-line description of a UI/UX or design project.",
-   "detail": "Show your design process: research, wireframes, prototype, testing.",
-   "tools": [
-    "Figma",
-    "Canva"
-   ],
-   "image_url": "",
-   "link_url": "",
-   "sort": 3
-  },
-  {
-   "title": "Project Title Four",
-   "category": "data",
-   "icon": "chart-column",
-   "year": "2025",
-   "role": "Data analyst",
-   "team": "Group of 5",
-   "summary": "Short one-line description of a data / dashboard project.",
-   "detail": "What data, what insights, what tools.",
-   "tools": [
-    "Power BI",
-    "Excel",
-    "SQL"
-   ],
-   "image_url": "",
-   "link_url": "",
-   "sort": 4
-  },
-  {
-   "title": "Project Title Five",
+   "title": "Personal E-Portfolio",
    "category": "web",
-   "icon": "shopping-cart",
-   "year": "2023",
-   "role": "Front-end developer",
-   "team": "Group of 4",
-   "summary": "Short one-line description of another diploma project.",
-   "detail": "Key features and your contribution.",
-   "tools": [
-    "Bootstrap",
-    "JavaScript"
-   ],
-   "image_url": "",
-   "link_url": "",
-   "sort": 5
-  },
-  {
-   "title": "Project Title Six",
-   "category": "other",
-   "icon": "wrench",
-   "year": "2022",
-   "role": "Developer",
+   "icon": "sparkles",
+   "year": "2026",
+   "role": "Designer & developer",
    "team": "Solo",
-   "summary": "Short one-line description: freelance or personal project.",
-   "detail": "Anything else worth showing: client work, hackathon, competition.",
+   "summary": "This site: a fairy-tale themed portfolio with a secure admin panel to manage every section.",
+   "detail": "Hand-built multi-page site with no framework. Content lives in a Supabase Postgres database protected by row-level security, so visitors can only read and only I can edit through the admin panel. It includes a light and dark theme, accessible keyboard navigation, and reduced motion for visitors who ask for it. It is hosted on Vercel with security headers.",
    "tools": [
-    "Python"
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Supabase",
+    "Vercel"
    ],
-   "image_url": "",
-   "link_url": "",
-   "sort": 6
+   "image_url": "assets/projects/portfolio.jpg",
+   "link_url": "https://github.com/Limitverse/Limitverse.github.io",
+   "sort": 3
   }
  ],
  "skills": [
@@ -326,107 +268,107 @@ window.DEFAULT_CONTENT = {
   }
  ],
  "certificates": [
- {
-  "title": "CompTIA Security+ ce",
-  "category": "certification",
-  "issuer": "CompTIA",
-  "year": "2024",
-  "icon": "shield-check",
-  "image_url": "assets/certs/comptia-security-plus.jpg",
-  "description": "Globally recognised cybersecurity certification covering threats, architecture, operations and incident response. Certified 29 February 2024, valid to February 2027.",
-  "sort": 1
- },
- {
-  "title": "AWS Flash: Introduction to Responsible AI",
-  "category": "certification",
-  "issuer": "AWS Training and Certification",
-  "year": "2024",
-  "icon": "brain-circuit",
-  "image_url": "assets/certs/aws-responsible-ai.jpg",
-  "description": "Completed 26 November 2024. Fairness, transparency and safe use of AI systems.",
-  "sort": 2
- },
- {
-  "title": "5G Pioneers Programme",
-  "category": "certification",
-  "issuer": "Ericsson Educate · MY5G",
-  "year": "2024",
-  "icon": "radio-tower",
-  "image_url": "assets/certs/ericsson-5g-pioneers.png",
-  "description": "Completed Modules 01 to 03 of the MY5G Ericsson Malaysia Pioneers Programme, which builds telecom and emerging-technology skills for graduates.",
-  "sort": 3
- },
- {
-  "title": "Gold Medal, Virtual Innovation Competition 2025",
-  "category": "award",
-  "issuer": "Digit360 & UiTM Kelantan",
-  "year": "2025",
-  "icon": "trophy",
-  "image_url": "assets/certs/vic-2025-gold.jpg",
-  "description": "International competition, Tertiary (Science and Technology) category. Awarded to our team for PolyCC SmartEduGame.",
-  "sort": 4
- },
- {
-  "title": "Silver Medal, IRISE 2025",
-  "category": "award",
-  "issuer": "Digit360 & UiTM Kelantan",
-  "year": "2025",
-  "icon": "medal",
-  "image_url": "assets/certs/irise-2025-silver.jpg",
-  "description": "International Research and Information Science Expo 2025, Tertiary (Science and Technology) online category, for PolyCC SmartEduGame.",
-  "sort": 5
- },
- {
-  "title": "GreeNEXT Award",
-  "category": "award",
-  "issuer": "Malaysia Global Sustainability Awards · SustNET",
-  "year": "2025",
-  "icon": "leaf",
-  "image_url": "assets/certs/greenext-award.jpg",
-  "description": "Recognised for PolyCC Smart EduGames' contribution to sustainability education. The project scored 91% on the P5 Sustainability Scorecard.",
-  "sort": 6
- },
- {
-  "title": "Silver Medal, Video Creative Content TikTok Challenge",
-  "category": "award",
-  "issuer": "Hackathon 2023 · Politeknik Sultan Idris Shah",
-  "year": "2023",
-  "icon": "clapperboard",
-  "image_url": "assets/certs/hackathon-2023-silver.jpg",
-  "description": "Programme Hackathon 2023: Designing Your Future with Extraordinaire, 28 November 2023.",
-  "sort": 7
- },
- {
-  "title": "WorldSkills Malaysia Belia 2024",
-  "category": "competition",
-  "issuer": "Department of Skills Development (JPK)",
-  "year": "2024",
-  "icon": "code-xml",
-  "image_url": "assets/certs/worldskills-2024.jpg",
-  "description": "Pre-qualifying round in IT Software Solutions for Business, held at UTeM on 14 to 15 May 2024.",
-  "sort": 8
- },
- {
-  "title": "PPKomp 2024 Programming Competition",
-  "category": "competition",
-  "issuer": "IIUM Kulliyyah of ICT & Fatihah Education Consultants",
-  "year": "2024",
-  "icon": "terminal",
-  "image_url": "assets/certs/ppkomp-2024.jpg",
-  "description": "Competed in the Tengah category on 11 May 2024.",
-  "sort": 9
- },
- {
-  "title": "PolyCC Large Language Model League 2024",
-  "category": "competition",
-  "issuer": "AWS Malaysia",
-  "year": "2024",
-  "icon": "bot",
-  "image_url": "assets/certs/aws-llm-league.jpg",
-  "description": "Took part in the LLM League, 13 August to 3 September 2024.",
-  "sort": 10
- }
-],
+  {
+   "title": "CompTIA Security+ ce",
+   "category": "certification",
+   "issuer": "CompTIA",
+   "year": "2024",
+   "icon": "shield-check",
+   "image_url": "assets/certs/comptia-security-plus.jpg",
+   "description": "Globally recognised cybersecurity certification covering threats, architecture, operations and incident response. Certified 29 February 2024, valid to February 2027.",
+   "sort": 1
+  },
+  {
+   "title": "AWS Flash: Introduction to Responsible AI",
+   "category": "certification",
+   "issuer": "AWS Training and Certification",
+   "year": "2024",
+   "icon": "brain-circuit",
+   "image_url": "assets/certs/aws-responsible-ai.jpg",
+   "description": "Completed 26 November 2024. Fairness, transparency and safe use of AI systems.",
+   "sort": 2
+  },
+  {
+   "title": "5G Pioneers Programme",
+   "category": "certification",
+   "issuer": "Ericsson Educate · MY5G",
+   "year": "2024",
+   "icon": "radio-tower",
+   "image_url": "assets/certs/ericsson-5g-pioneers.png",
+   "description": "Completed Modules 01 to 03 of the MY5G Ericsson Malaysia Pioneers Programme, which builds telecom and emerging-technology skills for graduates.",
+   "sort": 3
+  },
+  {
+   "title": "Gold Medal, Virtual Innovation Competition 2025",
+   "category": "award",
+   "issuer": "Digit360 & UiTM Kelantan",
+   "year": "2025",
+   "icon": "trophy",
+   "image_url": "assets/certs/vic-2025-gold.jpg",
+   "description": "International competition, Tertiary (Science and Technology) category. Awarded to our team for PolyCC SmartEduGame.",
+   "sort": 4
+  },
+  {
+   "title": "Silver Medal, IRISE 2025",
+   "category": "award",
+   "issuer": "Digit360 & UiTM Kelantan",
+   "year": "2025",
+   "icon": "medal",
+   "image_url": "assets/certs/irise-2025-silver.jpg",
+   "description": "International Research and Information Science Expo 2025, Tertiary (Science and Technology) online category, for PolyCC SmartEduGame.",
+   "sort": 5
+  },
+  {
+   "title": "GreeNEXT Award",
+   "category": "award",
+   "issuer": "Malaysia Global Sustainability Awards · SustNET",
+   "year": "2025",
+   "icon": "leaf",
+   "image_url": "assets/certs/greenext-award.jpg",
+   "description": "Recognised for PolyCC Smart EduGames' contribution to sustainability education. The project scored 91% on the P5 Sustainability Scorecard.",
+   "sort": 6
+  },
+  {
+   "title": "Silver Medal, Video Creative Content TikTok Challenge",
+   "category": "award",
+   "issuer": "Hackathon 2023 · Politeknik Sultan Idris Shah",
+   "year": "2023",
+   "icon": "clapperboard",
+   "image_url": "assets/certs/hackathon-2023-silver.jpg",
+   "description": "Programme Hackathon 2023: Designing Your Future with Extraordinaire, 28 November 2023.",
+   "sort": 7
+  },
+  {
+   "title": "WorldSkills Malaysia Belia 2024",
+   "category": "competition",
+   "issuer": "Department of Skills Development (JPK)",
+   "year": "2024",
+   "icon": "code-xml",
+   "image_url": "assets/certs/worldskills-2024.jpg",
+   "description": "Pre-qualifying round in IT Software Solutions for Business, held at UTeM on 14 to 15 May 2024.",
+   "sort": 8
+  },
+  {
+   "title": "PPKomp 2024 Programming Competition",
+   "category": "competition",
+   "issuer": "IIUM Kulliyyah of ICT & Fatihah Education Consultants",
+   "year": "2024",
+   "icon": "terminal",
+   "image_url": "assets/certs/ppkomp-2024.jpg",
+   "description": "Competed in the Tengah category on 11 May 2024.",
+   "sort": 9
+  },
+  {
+   "title": "PolyCC Large Language Model League 2024",
+   "category": "competition",
+   "issuer": "AWS Malaysia",
+   "year": "2024",
+   "icon": "bot",
+   "image_url": "assets/certs/aws-llm-league.jpg",
+   "description": "Took part in the LLM League, 13 August to 3 September 2024.",
+   "sort": 10
+  }
+ ],
  "hobbies": [
   {
    "title": "Music",

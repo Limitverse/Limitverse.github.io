@@ -38,7 +38,7 @@
   header.innerHTML = `
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="container nav" aria-label="Main">
-      <a class="brand" href="index.html" aria-label="Home"><span class="brand-mark">${icon("sparkle")}</span><span data-bind="name">Hamnii</span></a>
+      <a class="brand" href="index.html" aria-label="Home"><span class="brand-mark">${icon("sparkle")}</span><span data-bind="short_name">Irfan Afham</span></a>
       <ul class="nav-links" id="nav-links">
         ${PAGES.map((p, i) => `<li><a href="${p.href}" ${i === current ? 'aria-current="page"' : ""}>${icon(p.icon)}${p.label}</a></li>`).join("")}
       </ul>
@@ -82,7 +82,7 @@
   footer.className = "site-footer";
   footer.innerHTML = `
     <div class="container footer-inner">
-      <p>© ${new Date().getFullYear()} <span data-bind="name">Hamnii</span>. Hand-built with HTML, CSS &amp; JavaScript.</p>
+      <p>© ${new Date().getFullYear()} <span data-bind="name">Irfan Afham</span>. Hand-built with HTML, CSS &amp; JavaScript.</p>
       <div class="socials">
         <a class="icon-btn" data-href="github" href="https://github.com/Limitverse" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${BRAND.github}</a>
         <a class="icon-btn" data-href="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${BRAND.linkedin}</a>

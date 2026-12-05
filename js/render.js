@@ -18,12 +18,15 @@
   const P = C.profile || {};
   window.CONTENT = C;
 
+  // Short form for the header and tab titles: "Irfan Afham Bin Zanodin" -> "Irfan Afham"
+  P.short_name = P.short_name || (P.name || "").replace(/\s+(bin|binti|bt|b)\.?\s.*$/i, "").trim();
+
   /* ---------- Generic bindings: <x data-bind="field"> ---------- */
   $$("[data-bind]").forEach(n => { const v = P[n.dataset.bind]; if (v) n.textContent = v; });
   const gh = P.github_user || PORTFOLIO_CONFIG.githubUser;
   $$('[data-href="github"]').forEach(a => (a.href = `https://github.com/${encodeURIComponent(gh)}`));
   $$('[data-href="linkedin"]').forEach(a => { const u = safeUrl(P.linkedin_url); if (u) a.href = u; else a.hidden = true; });
-  if (P.name) document.title = document.title.replace(/Hamnii/g, P.name);
+  if (P.short_name) document.title = document.title.replace(/Irfan Afham|Hamnii/g, P.short_name);
 
   /* ---------- Modal (shared) ---------- */
   const modal = el("div", "modal"); modal.setAttribute("aria-hidden", "true");
