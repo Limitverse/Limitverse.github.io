@@ -10,10 +10,10 @@ window.DEFAULT_CONTENT = {
    "CompTIA Security+ Certified"
   ],
   "intro": "Life is a story and you are the writer. This is mine so far: what I've studied, built and won, and where I'm heading next.",
-  "bio_lead": "I'm a second-year Computer Science (Software Development) student at Universiti Teknikal Malaysia Melaka (UTeM). Before UTeM, I completed a Diploma in Information Technology (Digital Technology) at Politeknik Mersing Johor with a CGPA of 3.76.",
+  "bio_lead": "I'm a third-year Computer Science (Software Development) student at Universiti Teknikal Malaysia Melaka (UTeM). Before UTeM, I completed a Diploma in Information Technology (Digital Technology) at Politeknik Mersing Johor with a CGPA of 3.76.",
   "bio_body": "I'm working toward DevSecOps: building software with security designed in from the start, not bolted on at the end. My degree teaches me how systems are built; Security+ and pentesting practice teach me how they break. I'm looking for a 2027 internship in software development, DevOps or cybersecurity.",
   "location": "Johor Bahru, Johor · studying in Melaka",
-  "programme": "Bachelor of Computer Science (Software Development) with Honours, UTeM · Year 2",
+  "programme": "Bachelor of Computer Science (Software Development) with Honours, UTeM · Year 3",
   "languages": "Bahasa Melayu · English",
   "availability": "Open to internship opportunities in 2027",
   "email": "irfanafhm@gmail.com",
@@ -69,7 +69,7 @@ window.DEFAULT_CONTENT = {
    "title": "Bachelor of Computer Science (Software Development) with Honours",
    "institution": "Universiti Teknikal Malaysia Melaka (UTeM)",
    "tags": [
-    "Year 2",
+    "Year 3",
     "Faculty: FTMK"
    ],
    "points": [
