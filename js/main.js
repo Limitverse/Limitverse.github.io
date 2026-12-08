@@ -19,16 +19,16 @@
 
   /* ---------- Site map (single source of truth for navigation) ---------- */
   const PAGES = [
-    { href: "index.html",     label: "Home",    icon: "house",          chapter: "Prologue" },
-    { href: "about.html",     label: "About",   icon: "user-round",     chapter: "Chapter I" },
-    { href: "education.html", label: "Journey", icon: "graduation-cap", chapter: "Chapter II" },
-    { href: "projects.html",  label: "Works",   icon: "folder-open",    chapter: "Chapter III" },
-    { href: "skills.html",    label: "Skills",  icon: "shield-check",   chapter: "Chapter IV" },
-    { href: "beyond.html",    label: "Beyond",  icon: "music",          chapter: "Chapter V" },
-    { href: "contact.html",   label: "Contact", icon: "mail",           chapter: "Epilogue" },
+    { href: "/",               label: "Home",    icon: "house",          chapter: "Prologue" },
+    { href: "/about",     label: "About",   icon: "user-round",     chapter: "Chapter I" },
+    { href: "/education", label: "Journey", icon: "graduation-cap", chapter: "Chapter II" },
+    { href: "/projects",  label: "Works",   icon: "folder-open",    chapter: "Chapter III" },
+    { href: "/skills",    label: "Skills",  icon: "shield-check",   chapter: "Chapter IV" },
+    { href: "/beyond",    label: "Beyond",  icon: "music",          chapter: "Chapter V" },
+    { href: "/contact",   label: "Contact", icon: "mail",           chapter: "Epilogue" },
   ];
-  const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  const here = file.endsWith(".html") ? file : (file ? file + ".html" : "index.html"); // Vercel clean URLs
+  const file = location.pathname.split("/").pop().toLowerCase().replace(/\.html$/, "");
+  const here = "/" + (file === "index" ? "" : file); // clean URLs: "/" and "/about"
   const current = PAGES.findIndex(p => p.href === here);
   const band = document.querySelector("main > header.page-head");
   if (band && current >= 0) band.dataset.num = String(current).padStart(2, "0");
@@ -40,7 +40,7 @@
   header.innerHTML = `
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="container nav" aria-label="Main">
-      <a class="brand" href="index.html" aria-label="Home"><span class="brand-mark">${icon("moon")}</span><span data-bind="short_name">Irfan Afham</span></a>
+      <a class="brand" href="/" aria-label="Home"><span class="brand-mark">${icon("moon")}</span><span data-bind="short_name">Irfan Afham</span></a>
       <ul class="nav-links" id="nav-links">
         ${PAGES.map((p, i) => `<li><a href="${p.href}" ${i === current ? 'aria-current="page"' : ""}>${icon(p.icon)}${p.label}</a></li>`).join("")}
       </ul>
@@ -74,7 +74,7 @@
       </ol>
       </div>
       ${next ? `<a class="trail-next" href="${next.href}"><span>Turn the page</span><strong>${next.chapter} · ${next.label}</strong>${icon("arrow-right")}</a>`
-             : `<a class="trail-next" href="index.html"><span>The end, for now</span><strong>Back to the beginning</strong>${icon("rotate-ccw")}</a>`}`;
+             : `<a class="trail-next" href="/"><span>The end, for now</span><strong>Back to the beginning</strong>${icon("rotate-ccw")}</a>`}`;
     requestAnimationFrame(() => { const f = trailSlot.querySelector(".trail-fill"); f.style.width = f.dataset.fill + "%"; });
   }
 
@@ -87,8 +87,8 @@
       <div class="socials">
         <a class="icon-btn" data-href="github" href="https://github.com/Limitverse" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${BRAND.github}</a>
         <a class="icon-btn" data-href="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${BRAND.linkedin}</a>
-        <a class="icon-btn" data-href="email" href="contact.html" aria-label="Email">${icon("mail")}</a>
-        <a class="icon-btn subtle" href="admin.html" aria-label="Admin sign in" title="Admin">${icon("lock")}</a>
+        <a class="icon-btn" data-href="email" href="/contact" aria-label="Email">${icon("mail")}</a>
+        <a class="icon-btn subtle" href="/admin" aria-label="Admin sign in" title="Admin">${icon("lock")}</a>
       </div>
     </div>`;
   document.body.append(footer);
