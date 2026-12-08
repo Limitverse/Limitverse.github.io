@@ -295,17 +295,18 @@
       $(".err", field).textContent = res === true ? "" : res; return res === true;
     };
     const inputs = $$("input:not(.hp), select, textarea", form);
+    const formOpened = Date.now();
     inputs.forEach(i => i.addEventListener("blur", () => check(i)));
     form.addEventListener("submit", async e => {
       e.preventDefault();
       if (!inputs.map(check).every(Boolean)) { inputs.find(i => i.getAttribute("aria-invalid") === "true").focus(); return; }
-      if (form.elements._gotcha.value) return; // honeypot: only bots fill this hidden field
+      if (form.elements._gotcha.value || Date.now() - formOpened < 3000) { form.reset(); toast("Message sent. Thank you!"); return; } // bots: hidden field filled or sent instantly
       const btn = $("button[type=submit]", form); btn.disabled = true; const label = btn.lastChild.textContent; btn.lastChild.textContent = " Sending…";
       try {
         const r = await Data.sendMessage({ name: form.elements["name"].value.trim(), email: form.elements["email"].value.trim(), subject: form.elements["subject"].value, message: form.elements["message"].value.trim() });
         toast(r.demo ? "Message received (preview mode: database not connected yet)" : "Message sent. Thank you!");
         form.reset(); count.textContent = `0/${MAX}`;
-      } catch { toast("Something went wrong. Please email me directly."); }
+      } catch (err) { toast(err && err.code === "P0001" ? err.message : "Something went wrong. Please email me directly."); }
       btn.disabled = false; btn.lastChild.textContent = label;
     });
   }
